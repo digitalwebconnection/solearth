@@ -2,6 +2,30 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (function() {
+        var isExtensionError = function(msg) {
+          return typeof msg === 'string' &&
+            (msg.indexOf('A listener indicated an asynchronous response') !== -1 ||
+             msg.indexOf('message channel closed before a response was received') !== -1);
+        };
+        window.addEventListener('unhandledrejection', function(event) {
+          if (event.reason) {
+            var msg = event.reason.message || String(event.reason);
+            if (isExtensionError(msg)) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+          }
+        }, true);
+        window.addEventListener('error', function(event) {
+          if (isExtensionError(event.message)) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }, true);
+      })();
+    </script>
     <link rel="icon" type="image/png" sizes="32x32" href="/logo_cropped.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -11,11 +35,12 @@
     <!-- Preconnect to Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Load Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-
-    <!-- Preload Critical LCP Assets -->
-    <link rel="preload" href="/images/solar/solar-panel-rooftop.webp" as="image" type="image/webp" />
+    <!-- Load Google Fonts Asynchronously -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" media="print" onload="this.media='all'" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" />
+    </noscript>
 
     <!-- SEO Meta Tags -->
     <title>SolEarth Energy | Premium Solar Panel &amp; Hybrid Battery Systems Australia</title>

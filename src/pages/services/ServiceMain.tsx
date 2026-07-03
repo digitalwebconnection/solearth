@@ -1,4 +1,5 @@
 import { useParams, Navigate } from 'react-router-dom'
+import { Helmet } from 'react-helmet-async'
 import { SERVICES_PAGES_DATA } from '../../data/servicesData'
 import ServiceHero from './sections/ServiceHero'
 import ServiceContent from './sections/ServiceContent'
@@ -16,8 +17,15 @@ export default function ServiceMain() {
     return <Navigate to="/services/installation" replace />
   }
 
+  const seoTitle = `${pageData.title} | SolEarth Energy`
+  const seoDescription = pageData.heroSubtitle || `Professional ${pageData.title} to improve solar efficiency, safety, and energy generation for your property.`
+
   return (
     <div className="flex flex-col min-h-screen">
+      <Helmet>
+        <title>{seoTitle}</title>
+        <meta name="description" content={seoDescription} />
+      </Helmet>
       <ServiceHero
         title={pageData.title}
         heroSubtitle={pageData.heroSubtitle}

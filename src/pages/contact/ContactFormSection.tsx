@@ -77,7 +77,7 @@ export default function ContactFormSection({ selectedSubject, setSelectedSubject
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-0 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16 items-start">
 
           {/* Left Column: Contact info & Coverage details */}
@@ -221,14 +221,14 @@ export default function ContactFormSection({ selectedSubject, setSelectedSubject
                         name="subject"
                         value={formData.subject}
                         onChange={handleInputChange}
-                        className="w-full px-5 py-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#1B74BB] focus:ring-4 focus:ring-[#1B74BB]/5 outline-none transition-all duration-200 text-slate-700 font-semibold text-sm cursor-pointer"
+                        className="w-full px-5 py-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#1B74BB] focus:ring-4 focus:ring-[#1B74BB]/5 outline-none transition-all duration-200 text-slate-800 font-semibold text-sm cursor-pointer"
                       >
-                        <option value="Residential Solar">Residential Solar Power</option>
-                        <option value="Commercial Solar">Commercial & Industrial Solar</option>
-                        <option value="Battery Storage">Solar Battery Storage (Tesla, BYD)</option>
-                        <option value="System Upgrade">Upgrade / Expand Existing System</option>
-                        <option value="Maintenance">Service, Repair or Maintenance</option>
-                        <option value="General">General Inquiry</option>
+                        <option value="Residential Solar" className="text-slate-850 bg-white">Residential Solar Power</option>
+                        <option value="Commercial Solar" className="text-slate-850 bg-white">Commercial &amp; Industrial Solar</option>
+                        <option value="Battery Storage" className="text-slate-850 bg-white">Solar Battery Storage (Tesla, BYD)</option>
+                        <option value="System Upgrade" className="text-slate-850 bg-white">Upgrade / Expand Existing System</option>
+                        <option value="Maintenance" className="text-slate-850 bg-white">Service, Repair or Maintenance</option>
+                        <option value="General" className="text-slate-850 bg-white">General Inquiry</option>
                       </select>
                     </div>
 

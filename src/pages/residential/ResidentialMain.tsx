@@ -1,4 +1,5 @@
 import { useParams, Navigate } from 'react-router-dom'
+import { Helmet } from 'react-helmet-async'
 import { RESIDENTIAL_PAGES_DATA } from '../../data/residentialData'
 import ResidentialHero from './sections/ResidentialHero'
 import ResidentialSpecs from './sections/ResidentialSpecs'
@@ -16,8 +17,16 @@ export default function ResidentialMain() {
     return <Navigate to="/residential/6-6kw" replace />
   }
 
+  const formattedTitle = pageData.title.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+  const seoTitle = `${formattedTitle} | SolEarth Energy`
+  const seoDescription = pageData.tagline || `Learn more about SolEarth Energy's premium ${pageData.title} installation services, specifications, and savings in Australia.`
+
   return (
     <div className="flex flex-col min-h-screen">
+      <Helmet>
+        <title>{seoTitle}</title>
+        <meta name="description" content={seoDescription} />
+      </Helmet>
       <ResidentialHero
         title={pageData.title}
         tagline={pageData.tagline}

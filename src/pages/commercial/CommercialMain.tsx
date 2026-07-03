@@ -1,4 +1,5 @@
 import { useParams, Navigate } from 'react-router-dom'
+import { Helmet } from 'react-helmet-async'
 import { COMMERCIAL_PAGES_DATA } from '../../data/commercialData'
 import CommercialHero from './sections/CommercialHero'
 import CommercialSpecs from './sections/CommercialSpecs'
@@ -16,8 +17,15 @@ export default function CommercialMain() {
     return <Navigate to="/commercial/30kw" replace />
   }
 
+  const seoTitle = `${pageData.title} | SolEarth Energy`
+  const seoDescription = pageData.tagline || `Discover our premium ${pageData.title} panel systems designed to reduce business electricity costs and maximize long-term savings.`
+
   return (
     <div className="flex flex-col min-h-screen">
+      <Helmet>
+        <title>{seoTitle}</title>
+        <meta name="description" content={seoDescription} />
+      </Helmet>
       <CommercialHero
         tagline={pageData.tagline}
         heroTitle={pageData.heroTitle}

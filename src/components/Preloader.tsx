@@ -67,21 +67,19 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
     document.body.style.overflow = 'hidden'
 
     let currentProgress = 0
-    const delay = 35 // ms
+    const delay = 6 // ms
 
     const timer = setInterval(() => {
       // Non-linear simulation of loading progress for realism and tension
       let increment: number
       if (currentProgress < 25) {
-        increment = 2.8 // fast start
+        increment = 6.0 // fast start
       } else if (currentProgress < 65) {
-        increment = 2.2 // normal charging
+        increment = 5.0 // normal charging
       } else if (currentProgress < 90) {
-        increment = 1.6 // slowing down
-      } else if (currentProgress < 99) {
-        increment = 1.2 // tail end calibration
+        increment = 4.0 // slowing down
       } else {
-        increment = 0.1 // crawl to finish
+        increment = 3.0 // finish
       }
 
       currentProgress = Math.min(currentProgress + increment, 100)

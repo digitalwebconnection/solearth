@@ -1,8 +1,13 @@
 import { Shield, Mail, Phone, MapPin } from 'lucide-react'
+import { Helmet } from 'react-helmet-async'
 
 export default function PrivacyPolicy() {
   return (
     <div className="bg-slate-50 min-h-screen pb-20 font-serif">
+      <Helmet>
+        <title>Privacy Policy | SolEarth Energy</title>
+        <meta name="description" content="Read SolEarth Energy's Privacy Policy to understand how we collect, use, and safeguard your personal data and energy utility info in Australia." />
+      </Helmet>
       {/* Policy Hero */}
       <div className="bg-linear-to-br from-[#1B74BB] to-[#1B74BB] text-white pt-36 pb-24 px-4 text-center">
         <div className="max-w-3xl mx-auto space-y-4">

@@ -176,7 +176,7 @@ export default function InquirySection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="flex flex-wrap justify-center font-serif gap-3 md:gap-4 mb-10"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:justify-center font-serif gap-3 md:gap-4 mb-10"
         >
           {OPTION_TABS.map((tab) => {
             const isActive = selectedTab === tab.id;
@@ -221,7 +221,7 @@ export default function InquirySection() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
               onMouseMove={handleMouseMove}
-              className="bg-white rounded-lg border border-gray-300 p-8 md:p-10 shadow-xl shadow-gray-700/70 hover:shadow-2xl  hover:shadow-gray-600/50 transition-all duration-300 relative overflow-hidden group"
+              className="bg-white rounded-lg border border-gray-300 p-5 sm:p-8 md:p-10 shadow-xl shadow-gray-700/70 hover:shadow-2xl hover:shadow-gray-600/50 transition-all duration-300 relative overflow-hidden group"
             >
               {/* Spotlight Radial Glow */}
               <div 
@@ -375,7 +375,7 @@ export default function InquirySection() {
               />
             ))}
 
-            <div className="relative max-w-[340px] md:max-w-[480px] w-full min-h-[350px] flex items-center justify-center">
+            <div className="relative max-w-[340px] md:max-w-[480px] w-full min-h-[220px] sm:min-h-[350px] flex items-center justify-center">
               {/* Decorative behind glow */}
               <div className="absolute inset-0 bg-linear-to-tr from-[#28A8E4]/10 to-[#1B74BB]/5 " />
               
@@ -446,25 +446,25 @@ export default function InquirySection() {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="w-full max-w-7xl flex relative z-10  justify-between"
+            className="w-full max-w-7xl grid grid-cols-3 gap-2 sm:gap-4 md:flex md:justify-between items-center relative z-10"
           >
              <img 
               src={allBatteryNew} 
               alt="Premium Compatible Batteries" 
               loading="lazy"
-              className="w-full h-auto max-h-[200px] object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.08)] group-hover:scale-[1.02] transition-transform duration-500"
+              className="w-full h-auto max-h-[85px] sm:max-h-[140px] md:max-h-[200px] object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.08)] group-hover:scale-[1.02] transition-transform duration-500"
             />
             <img 
               src={batteryNew} 
               alt="Premium Compatible Batteries" 
               loading="lazy"
-              className="w-full h-auto max-h-[200px] object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.08)] group-hover:scale-[1.02] transition-transform duration-500"
+              className="w-full h-auto max-h-[85px] sm:max-h-[140px] md:max-h-[200px] object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.08)] group-hover:scale-[1.02] transition-transform duration-500"
             />
             <img 
               src={smartCubeAllInOne} 
               alt="Premium Compatible Batteries" 
               loading="lazy"
-              className="w-full h-auto max-h-[200px] object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.08)] group-hover:scale-[1.02] transition-transform duration-500"
+              className="w-full h-auto max-h-[85px] sm:max-h-[140px] md:max-h-[200px] object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.08)] group-hover:scale-[1.02] transition-transform duration-500"
             />
           </motion.div>
           

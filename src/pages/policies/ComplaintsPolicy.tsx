@@ -1,8 +1,13 @@
 import { MessageSquare, Mail, Phone, MapPin } from 'lucide-react'
+import { Helmet } from 'react-helmet-async'
 
 export default function ComplaintsPolicy() {
   return (
     <div className="bg-slate-50 min-h-screen pb-20 font-serif">
+      <Helmet>
+        <title>Complaints Policy | SolEarth Energy</title>
+        <meta name="description" content="View SolEarth Energy's Complaints Handling Policy, including lodgement procedures, response times, and external escalation paths under the CEC Code of Conduct." />
+      </Helmet>
       {/* Policy Hero */}
       <div className="bg-linear-to-br from-[#1B74BB] to-[#1B74BB] text-white pt-36 pb-24 px-4 text-center">
         <div className="max-w-3xl mx-auto space-y-4">

@@ -75,7 +75,7 @@ export default function ContactSection() {
     }
   }
 
-  const inputCls = "w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-black placeholder-white/35 focus:outline-none focus:border-[#F8A800]/70 focus:bg-white/8 transition-all duration-300"
+  const inputCls = "w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/35 focus:outline-none focus:border-[#F8A800]/70 focus:bg-white/8 transition-all duration-300"
   const labelCls = "block text-[10px] font-black uppercase tracking-widest text-white/50 mb-2"
 
   const particles = [
@@ -391,13 +391,13 @@ export default function ContactSection() {
                       <select
                         value={form.interest}
                         onChange={(e) => setForm({ ...form, interest: e.target.value })}
-                        className={inputCls + ' appearance-none cursor-pointer'}
+                        className={inputCls + ' appearance-none cursor-pointer text-black md:text-white bg-[#06101f]'}
                       >
-                        <option>Residential Solar</option>
-                        <option>Commercial Solar</option>
-                        <option>Battery Storage</option>
-                        <option>EV Charger</option>
-                        <option>Solar + Battery Package</option>
+                        <option className="text-black bg-white">Residential Solar</option>
+                        <option className="text-black bg-white">Commercial Solar</option>
+                        <option className="text-black bg-white">Battery Storage</option>
+                        <option className="text-black bg-white">EV Charger</option>
+                        <option className="text-black bg-white">Solar + Battery Package</option>
                       </select>
                     </motion.div>
 

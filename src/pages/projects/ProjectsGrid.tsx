@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { X, Sparkles, MapPin, ShieldCheck, Info } from 'lucide-react' 
 import img1 from '../../assets/project image/1.jpeg'
 import img2 from '../../assets/project image/2.jpeg'
@@ -88,6 +88,19 @@ interface Project {
 export default function ProjectsGrid() {
   const [activeTab, setActiveTab] = useState<string>('all')
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+  const [showAllVideos, setShowAllVideos] = useState(false)
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768)
+    }
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
+
+  const displayedVideos = isMobile && !showAllVideos ? videos.slice(0, 2) : videos
 
   const projects: Project[] = [
     {
@@ -264,7 +277,11 @@ export default function ProjectsGrid() {
 
   return (
     <section className="py-12 md:py-20 bg-white" id="portfolio">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-0">
+      <style dangerouslySetInnerHTML={{__html: `
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      `}} />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12 space-y-4">
@@ -281,7 +298,7 @@ export default function ProjectsGrid() {
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-10 md:mb-12 border-b border-slate-250 pb-6">
+        <div className="flex items-center justify-start lg:justify-center gap-2 mb-10 md:mb-12 border-b border-slate-250 pb-6 overflow-x-auto no-scrollbar whitespace-nowrap -mx-4 px-4 lg:mx-0 lg:px-0">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -305,7 +322,7 @@ export default function ProjectsGrid() {
             >
               <div>
                 {/* Image Wrap */}
-                <div className="relative h-60 overflow-hidden bg-slate-900">
+                <div className="relative h-48 sm:h-60 overflow-hidden bg-slate-900">
                   <img
                     src={project.image}
                     alt={project.title}
@@ -366,14 +383,14 @@ export default function ProjectsGrid() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {videos.map((vid) => (
+            {displayedVideos.map((vid) => (
               <div
                 key={vid.id}
                 className="group bg-[#0c1524] rounded-2xl border border-slate-800 overflow-hidden flex flex-col justify-between hover:border-[#1B74BB]/60 hover:-translate-y-1 transition-all duration-300 shadow-xl shadow-slate-300"
               >
                 <div>
                   {/* Video Player */}
-                  <div className="relative h-60 bg-black flex items-center justify-center overflow-hidden">
+                  <div className="relative h-48 sm:h-60 bg-black flex items-center justify-center overflow-hidden">
                     <video
                       src={vid.src}
                       controls
@@ -399,6 +416,17 @@ export default function ProjectsGrid() {
               </div>
             ))}
           </div>
+
+          {isMobile && (
+            <div className="mt-8 flex justify-center animate-in fade-in slide-in-from-bottom-2 duration-300">
+              <button
+                onClick={() => setShowAllVideos(!showAllVideos)}
+                className="px-6 py-3 bg-[#1B74BB] hover:bg-[#003375] text-white text-xs font-black uppercase tracking-wider rounded-xl transition-all cursor-pointer shadow-md hover:shadow-lg border-none active:scale-95"
+              >
+                {showAllVideos ? 'Show Less Videos' : 'Show More Videos'}
+              </button>
+            </div>
+          )}
         </div>
 
       </div>
@@ -413,7 +441,7 @@ export default function ProjectsGrid() {
           />
 
           {/* Modal Container */}
-          <div className="relative bg-white rounded-2xl shadow-2xl max-w-5xl w-full max-h-[90vh] md:max-h-[85vh] flex flex-col md:grid md:grid-cols-12 border border-slate-250 overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-200">
+          <div className="relative bg-white rounded-2xl shadow-2xl max-w-5xl w-full max-h-[90vh] md:max-h-[85vh] flex flex-col md:grid md:grid-cols-12 border border-slate-250 overflow-y-auto md:overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-200">
 
             {/* Top accent bar */}
             <div className="absolute top-0 left-0 right-0 h-1.5 bg-linear-to-r from-[#1B74BB] via-[#FCC200] to-[#2AA9E4] z-30" />
@@ -453,7 +481,7 @@ export default function ProjectsGrid() {
             </div>
 
             {/* Right Column: Scrollable Body Details */}
-            <div className="md:col-span-7 flex flex-col overflow-y-auto max-h-[50vh] md:max-h-[85vh] pt-4 md:pt-8">
+            <div className="md:col-span-7 flex flex-col overflow-y-visible md:overflow-y-auto max-h-none md:max-h-[85vh] pt-4 md:pt-8">
               <div className="p-5 sm:p-8 space-y-6 text-left">
 
                 {/* Specs Grid */}

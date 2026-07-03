@@ -40,8 +40,8 @@ export default function ProjectsStats() {
 
   return (
     <section className="py-12 md:py-16 relative bg-slate-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-0">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-6 sm:gap-y-8 lg:gap-y-0 divide-y sm:divide-y-0 lg:divide-x divide-slate-200 text-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center">
           {stats.map((stat, idx) => {
             const Icon = stat.icon
             return (
@@ -51,7 +51,7 @@ export default function ProjectsStats() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="px-4 sm:px-6 flex flex-col items-center py-6 sm:py-4 lg:py-0 first:pt-0 last:pb-0"
+                className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center hover:shadow-md hover:border-[#1B74BB]/30 transition-all duration-300 shadow-xs"
               >
                 {/* Icon */}
                 <div className={`mb-3 ${stat.color} hover:scale-110 transition-transform duration-300`}>
@@ -65,20 +65,20 @@ export default function ProjectsStats() {
                     to={stat.value}
                     separator=","
                     duration={1.8}
-                    className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight"
+                    className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight"
                   />
-                  <span className="text-base sm:text-lg font-black text-slate-800 ml-1">
+                  <span className="text-xs sm:text-sm font-black text-slate-800 ml-0.5">
                     {stat.suffix}
                   </span>
                 </div>
 
                 {/* Label */}
-                <h4 className="text-xs font-black uppercase tracking-wider text-[#1B74BB] mb-1">
+                <h4 className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-[#1B74BB] mb-1">
                   {stat.label}
                 </h4>
 
                 {/* Description */}
-                <p className="text-[11px] text-slate-900 font-semibold max-w-[200px] leading-relaxed">
+                <p className="text-[10px] sm:text-[11px] text-slate-500 font-semibold max-w-[140px] sm:max-w-[200px] leading-relaxed">
                   {stat.description}
                 </p>
               </motion.div>

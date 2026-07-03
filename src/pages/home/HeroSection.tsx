@@ -1,14 +1,17 @@
 import { useEffect, useState } from "react";
+import img1 from "../../assets/hero-images/1.webp"
+import img2 from "../../assets/hero-images/2.webp"
+import img3 from "../../assets/hero-images/3.webp"
 
 const slides = [
-  { img: "/images/solar/solar-panel-rooftop.webp" },
-  { img: "/images/solar/solar-workers-roof.webp" },
-  { img: "/images/solar/solar-sunset-array.webp" },
+  { img: img1 },
+  { img: img2},
+  { img: img3 },
 ];
 
 export default function HeroSection() {
   const [current, setCurrent] = useState(0);
-  const [mouse, setMouse] = useState({ x: 0, y: 0 });
+  const [, setMouse] = useState({ x: 0, y: 0 });
 
   // Auto Slide
   useEffect(() => {
@@ -49,7 +52,7 @@ export default function HeroSection() {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onClick={handleClick}
-      className="relative h-full md:h-[95vh] min-h-[600px] overflow-hidden cursor-pointer select-none"
+      className="relative h-full md:h-screen min-h-[600px] overflow-hidden cursor-pointer select-none"
     >
       {/* Background Images */}
       {slides.map((slide, index) => (
@@ -65,10 +68,8 @@ export default function HeroSection() {
             draggable={false}
             loading={index === 0 ? "eager" : "lazy"}
             {...(index === 0 ? { fetchPriority: "high" } : {})}
-            className="absolute inset-0 w-[110%] h-[110%] object-cover transition-transform duration-300 ease-out"
-            style={{
-              transform: `translate(${mouse.x}px, ${mouse.y}px) scale(1.08)`,
-            }}
+            className="absolute inset-0 w-full h-full object-fit transition-transform duration-300 ease-out"
+           
           />
         </div>
       ))}

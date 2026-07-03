@@ -81,7 +81,7 @@ function App() {
   // eliminating the white flash that occurred when content mounted AFTER the preloader unmounted.
   // Always show the preloader when the application first loads or is refreshed
   const [showPreloader, setShowPreloader] = useState(true)
-  const [showContent, setShowContent] = useState(false)
+  const [showContent, setShowContent] = useState(true)
 
   const handlePreloaderComplete = () => {
     // Reveal the site content the moment the preloader starts fading
