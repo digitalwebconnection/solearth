@@ -161,7 +161,7 @@ export default function Footer() {
             <Link to="/complaints-policy" className="text-slate-800 text-xs hover:text-[#1B74BB] font-semibold transition-colors">Complaints Policy</Link>
           </div>
           <p className="text-slate-900 text-xs font-semibold">
-            ©2026 <strong className="text-slate-800">SOLEARTH ENERGY PTY LTD</strong> ABN 11 111 111 111
+            ©2026 <strong className="text-slate-800">SOLEARTH ENERGY PTY LTD</strong> ABN  39 579 724 604
           </p>
         </div>
       </div>
