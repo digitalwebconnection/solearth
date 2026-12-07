@@ -89,8 +89,8 @@ export default function Footer() {
                 </div>
                 <div>
                   <h5 className="text-slate-900 text-[10px] font-black uppercase tracking-wider">Send Email</h5>
-                  <a href="mailto:info@solearth.com.au" className="text-slate-800 text-xs md:text-sm font-black hover:text-[#1B74BB] transition break-all">
-                    info@solearth.com.au
+                  <a href="mailto:info@solearthenergy.com.au" className="text-slate-800 text-xs md:text-sm font-black hover:text-[#1B74BB] transition break-all">
+                    info@solearthenergy.com.au
                   </a>
                 </div>
               </li>
@@ -131,6 +131,34 @@ export default function Footer() {
             </div>
           </div>
 
+        </div>
+      </div>
+
+      {/* ── Hills District Local Service Areas & Guides ── */}
+      <div className="border-t border-slate-100 bg-slate-50/60">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-5">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-4 text-xs">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-1 text-slate-600 font-semibold">
+              <span className="font-bold text-slate-800 uppercase text-[10px] tracking-wider">Hills District Service Areas:</span>
+              <Link to="/locations/norwest" className="hover:text-[#1B74BB] transition">Norwest (Head Office)</Link>
+              <span>•</span>
+              <Link to="/locations/castle-hill" className="hover:text-[#1B74BB] transition">Castle Hill</Link>
+              <span>•</span>
+              <Link to="/locations/baulkham-hills" className="hover:text-[#1B74BB] transition">Baulkham Hills</Link>
+              <span>•</span>
+              <Link to="/locations/kellyville" className="hover:text-[#1B74BB] transition">Kellyville</Link>
+              <span>•</span>
+              <Link to="/locations/rouse-hill" className="hover:text-[#1B74BB] transition">Rouse Hill</Link>
+              <span>•</span>
+              <Link to="/locations/hills-district" className="hover:text-[#1B74BB] transition">Hills District</Link>
+            </div>
+            <div className="flex items-center gap-4 text-slate-600 font-semibold shrink-0">
+              <span className="font-bold text-slate-800 uppercase text-[10px] tracking-wider">Helpful Guides:</span>
+              <Link to="/nsw-battery-rebate" className="text-[#1B74BB] hover:underline font-bold">NSW Battery Rebate</Link>
+              <span>•</span>
+              <Link to="/solar-system-costs" className="text-[#1B74BB] hover:underline font-bold">Solar Costs Guide</Link>
+            </div>
+          </div>
         </div>
       </div>
 

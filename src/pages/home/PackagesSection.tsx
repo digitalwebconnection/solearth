@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
   Zap, 
-  Grid, 
+  Battery, 
   Shield, 
   Check, 
   X, 
@@ -13,75 +13,77 @@ import { useQuoteModal } from '../../components/QuoteModal';
 
 const packages = [
   {
-    name: 'RESIDENTIAL ESSENTIAL',
-    size: '6.6kW',
-    desc: 'Perfect for couples & small homes.',
-    cashPrice: '$3,699',
-    financePrice: '$19/wk',
-    savings: '~$2.5k/yr',
+    name: 'ESSENTIAL STORAGE',
+    size: 'Custom',
+    capacityLabel: 'Custom Battery Capacity',
+    desc: 'Reliable FoxESS battery storage designed for everyday household energy requirements.',
+    cashPrice: 'From $5,990',
+    financePrice: 'From $29/wk',
+    savings: '~$2.2k/yr',
     rating: 3,
-    inverter: '5kW Inverter',
-    panels: '15 Panels',
-    warranty: '25Y Pro Warranty',
+    inverter: 'FoxESS Hybrid',
+    panels: 'Modular kWh',
+    warranty: '10Y FoxESS Warranty',
     gradient: 'from-[#28A8E4] to-[#1B74BB]',
     accentColor: 'text-[#28A8E4]',
     circleColor: 'bg-[#28A8E4]',
     btnStyle: 'border-[#1B74BB] text-white bg-transparent hover:bg-[#1B74BB]',
     features: [
-      { name: 'Tier-1 Mono Perc Panels', included: true },
-      { name: 'Smart WiFi Monitoring', included: true },
-      { name: 'Standard Installation', included: true },
-      { name: 'Priority Grid Support', included: false },
-      { name: 'Advanced AI Analytics', included: false },
+      { name: 'Genuine FoxESS Battery System', included: true },
+      { name: 'Smart Energy Storage', included: true },
+      { name: 'Professional Installation', included: true },
+      { name: 'System Configuration', included: true },
+      { name: 'Installation Support', included: true },
     ],
     highlight: false,
   },
   {
-    name: 'FAMILY EXECUTIVE',
-    size: '10.12kW',
-    desc: 'The gold standard for modern families.',
-    cashPrice: '$5,699',
-    financePrice: '$29/wk',
-    savings: '~$4.2k/yr',
+    name: 'PREMIUM STORAGE',
+    size: 'Custom',
+    capacityLabel: 'Custom Battery Capacity',
+    desc: 'Advanced FoxESS battery solutions designed for greater energy flexibility and household savings.',
+    cashPrice: 'From $8,490',
+    financePrice: 'From $39/wk',
+    savings: '~$3.4k/yr',
     rating: 4,
-    inverter: '8kW Inverter',
-    panels: '23 Panels',
-    warranty: '30Y Pro Warranty',
+    inverter: 'FoxESS Hybrid',
+    panels: 'Flexible Config',
+    warranty: '10Y FoxESS Warranty',
     gradient: 'from-[#FCC200] to-[#E69B00]',
     accentColor: 'text-[#FCC200]',
     circleColor: 'bg-[#FCC200]',
     btnStyle: 'bg-gradient-to-r from-[#FCC200] to-[#E69B00] text-black hover:opacity-90 border-0',
     features: [
-      { name: 'Premium N-Type Cells', included: true },
-      { name: 'Battery-Ready Hybrid', included: true },
-      { name: 'Priority Grid Support', included: true },
-      { name: 'Standard Installation', included: true },
-      { name: 'Advanced AI Analytics', included: false },
+      { name: 'FoxESS Battery & Hybrid Inverter', included: true },
+      { name: 'Intelligent Energy Management', included: true },
+      { name: 'Flexible Battery Configuration', included: true },
+      { name: 'Professional Installation', included: true },
+      { name: 'System Commissioning', included: true },
     ],
     highlight: true,
     badge: 'MOST POPULAR',
   },
   {
-    name: 'ESTATE ULTIMATE',
-    size: '13.2kW',
-    desc: 'Zero-compromise energy independence.',
-    cashPrice: '$6,199',
-    financePrice: '$35/wk',
-    savings: '~$5.5k/yr',
+    name: 'ULTIMATE STORAGE',
+    size: 'Custom',
+    capacityLabel: 'Custom Battery Capacity',
+    desc: 'Comprehensive FoxESS energy storage solutions tailored to larger household energy requirements.',
+    cashPrice: 'From $11,990',
+    financePrice: 'From $54/wk',
+    savings: '~$4.8k/yr',
     rating: 5,
-    inverter: '10kW Inverter',
-    panels: '30 Panels',
-    warranty: '30Y Pro Warranty',
+    inverter: 'FoxESS Hybrid',
+    panels: 'High Capacity',
+    warranty: '10Y FoxESS Warranty',
     gradient: 'from-[#1B74BB] to-[#4F46E5]',
     accentColor: 'text-[#1B74BB]',
     circleColor: 'bg-[#1B74BB]',
     btnStyle: 'border-[#1B74BB] text-white bg-transparent hover:bg-[#1B74BB]',
     features: [
-      { name: 'Max-Efficiency Glass-Glass', included: true },
-      { name: 'Advanced AI Analytics', included: true },
-      { name: 'Platinum Support', included: true },
-      { name: 'Battery-Ready Hybrid', included: true },
-      { name: 'Priority Grid Support', included: true },
+      { name: 'Advanced FoxESS Battery Configuration', included: true },
+      { name: 'Compatible Hybrid Inverter', included: true },
+      { name: 'Custom System Design', included: true },
+      { name: 'Professional Installation', included: true },
     ],
     highlight: false,
   },
@@ -144,12 +146,12 @@ export default function PackagesSection() {
             className="inline-flex items-center gap-3 mb-3"
           >
             <span className="h-px w-8 bg-[#FCC200]" />
-            <span className="text-[#FCC200] text-xs font-bold tracking-[0.2em] uppercase">Tailored For You</span>
+            <span className="text-[#FCC200] text-xs font-bold tracking-[0.2em] uppercase">FOXESS BATTERY SOLUTIONS</span>
           </motion.div>
 
-          <h2 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 tracking-tight">Solar Packages</h2>
+          <h2 className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 tracking-tight">Choose Your FoxESS Battery Solution</h2>
           <p className="text-sm md:text-base leading-relaxed text-gray-400 max-w-xl mx-auto">
-            All prices include government STC rebates and full installation by CEC-accredited installers.
+            Explore our specialised FoxESS battery installation solutions, designed to match your household energy needs and existing solar system.
           </p>
 
           {/* Toggle */}
@@ -214,7 +216,7 @@ export default function PackagesSection() {
                 </div>
 
                 <span className="text-[10px] font-bold text-white/80 uppercase tracking-widest mt-1">
-                  SYSTEM CAPACITY
+                  {pkg.capacityLabel}
                 </span>
 
                 {/* Wavy bottom divider */}
@@ -259,7 +261,7 @@ export default function PackagesSection() {
                     <span className="text-[10px] font-semibold tracking-tight">{pkg.inverter}</span>
                   </div>
                   <div className="flex flex-col items-center justify-center gap-1 border-x border-gray-800/45">
-                    <Grid className="w-4 h-4 text-blue-400" />
+                    <Battery className="w-4 h-4 text-blue-400" />
                     <span className="text-[10px] font-semibold tracking-tight">{pkg.panels}</span>
                   </div>
                   <div className="flex flex-col items-center justify-center gap-1">
@@ -291,7 +293,7 @@ export default function PackagesSection() {
                   onClick={() => openQuoteModal('Package: ' + pkg.name)}
                   className={`w-full py-3 rounded-full text-center text-xs font-bold tracking-wider uppercase transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer ${pkg.btnStyle}`}
                 >
-                  <span>Configure System</span>
+                  <span>Explore Package</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>

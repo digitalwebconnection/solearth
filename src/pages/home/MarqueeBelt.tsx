@@ -1,12 +1,12 @@
 import { Zap, Sun, BatteryCharging, MapPin, DollarSign, Leaf } from 'lucide-react'
 
 const items = [
-  { icon: Zap, text: 'Cheaper Home Batteries Program (May 2026)', link: 'Learn More' },
-  { icon: Sun, text: 'Government Solar Rebates — Up To $2,500 Off', link: 'Check Eligibility' },
-  { icon: BatteryCharging, text: 'Tesla Powerwall 3 Now Available', link: 'View Details' },
-  { icon: MapPin, text: 'CEC Accredited Installers Across NSW & QLD', link: 'Our Team' },
-  { icon: DollarSign, text: '0% Interest Finance — No Repayments For 6 Months', link: 'Apply Now' },
-  { icon: Leaf, text: 'Go Green & Save — Free Energy Audit With Every Quote', link: 'Book Now' },
+  { icon: BatteryCharging, text: '100% FoxESS Battery Installation Specialists', link: 'Our Focus', href: '#why-solearth' },
+  { icon: Zap, text: 'FoxESS EQ4800, Mira HV26 & EP11 Systems Installed Daily', link: 'View Installs', href: '#foxess-installations' },
+  { icon: Sun, text: 'FoxESS Hybrid Inverters & Modular Energy Storage', link: 'Explore Tech', href: '#battery-comparison' },
+  { icon: MapPin, text: 'Dedicated FoxESS Installations Across Sydney & NSW', link: 'See Projects', href: '#foxess-installations' },
+  { icon: DollarSign, text: 'Custom FoxESS Sizing & Existing Solar Integration', link: 'Our Process', href: '#process' },
+  { icon: Leaf, text: 'Speak With a FoxESS Specialist — Support Beyond Installation', link: 'Get a Quote', href: '#contact' },
 ]
 
 // Duplicate for seamless infinite loop
@@ -37,8 +37,8 @@ export default function MarqueeBelt() {
 
               {/* Link pill */}
               <a
-                href="#"
-                className="text-[10px] font-bold tracking-widest uppercase bg-[#FCC200] text-white px-3 py-1 rounded-full hover:bg-[#e6af00] transition-colors duration-200 ml-1"
+                href={item.href}
+                className="text-[10px] font-bold tracking-widest uppercase bg-[#FCC200] text-[#0a1f44] px-3 py-1 rounded-full hover:bg-[#e6af00] transition-colors duration-200 ml-1"
               >
                 {item.link} →
               </a>

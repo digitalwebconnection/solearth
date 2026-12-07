@@ -20,6 +20,10 @@ export default function ConsultationSection() {
           <div className="relative z-10 lg:w-[56%] flex flex-col justify-center text-left py-12 lg:py-16 pl-6 sm:pl-12 lg:pl-16 pr-8 text-white">
             
             <div className="space-y-5 max-w-lg">
+              <span className="inline-block text-[11px] font-black uppercase tracking-[0.22em] text-[#FAC307]">
+                YOUR FOXESS SPECIALISTS
+              </span>
+
               {/* Primary Title */}
               <motion.h2
                 initial={{ opacity: 0, y: 15 }}
@@ -28,20 +32,24 @@ export default function ConsultationSection() {
                 transition={{ duration: 0.4 }}
                 className="text-3xl md:text-5xl font-serif font-bold text-white leading-tight tracking-tight"
               >
-                Work With a Team <br />
-                That Works for You
+                Ready for FoxESS? Speak to Your FoxESS Specialist.
               </motion.h2>
 
-              {/* Body paragraph */}
-              <motion.p
+              {/* Body paragraphs */}
+              <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1, duration: 0.4 }}
-                className="text-sm md:text-base leading-relaxed text-slate-200/90"
+                className="space-y-2.5 text-sm md:text-base leading-relaxed text-slate-200/90"
               >
-                Whether you're going solar for the first time or upgrading your existing system, SolEarth is here to help — with no shortcuts, no outsourcing, and no fluff.
-              </motion.p>
+                <p>
+                  Whether you&apos;re considering a battery for your existing solar system or planning a new installation, our team is here to help.
+                </p>
+                <p>
+                  Speak directly with a FoxESS-focused installation team and discover the right solution for your home.
+                </p>
+              </motion.div>
             </div>
 
             {/* Action Buttons Console */}
@@ -58,23 +66,26 @@ export default function ConsultationSection() {
                 onClick={() => openQuoteModal('Consultation Section')}
                 className="inline-flex items-center bg-white rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-all text-[#000000] font-black text-xs uppercase tracking-wider h-14 pl-6 hover:scale-[1.01] cursor-pointer border-none p-0"
               >
-                <span className="pr-4">Book A Consultation</span>
+                <span className="pr-4">BOOK A CONSULTATION</span>
                 <div className="h-full px-5 bg-[#FAC307] text-black flex items-center justify-center">
                   <ArrowRight className="w-4 h-4" />
                 </div>
               </button>
 
-              {/* 24/7 Phone callout */}
+              {/* Secondary Phone callout */}
               <a
-                href="tel:61435359431"
+                href="tel:+61435359431"
                 className="flex items-center gap-3.5 text-left group cursor-pointer"
               >
                 <div className="h-11 w-11 rounded-full bg-white flex items-center justify-center text-[#022D62] shrink-0 shadow-md">
                   <Phone className="w-4.5 h-4.5 text-[#022D62] fill-[#022D62]" />
                 </div>
                 <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-200/90">
+                    Speak With Our FoxESS Specialists
+                  </div>
                   <div className="text-sm sm:text-base font-black text-white group-hover:text-slate-200 transition-colors">
-                    24/7 Support: +61 435 359 431
+                    +61 435 359 431
                   </div>
                 </div>
               </a>

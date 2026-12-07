@@ -1,85 +1,96 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Phone, Mail, MapPin, Send, CheckCircle2 } from 'lucide-react'
-import { useToast } from '../ui/Toast'
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Phone, Mail, MapPin, Send, CheckCircle2 } from "lucide-react";
+import { useToast } from "../ui/Toast";
 
 interface ContactFormSectionProps {
   selectedSubject?: string;
   setSelectedSubject?: (val: string) => void;
 }
 
-export default function ContactFormSection({ selectedSubject, setSelectedSubject }: ContactFormSectionProps) {
-  const toast = useToast()
-  const [formSubmitted, setFormSubmitted] = useState(false)
+export default function ContactFormSection({
+  selectedSubject,
+  setSelectedSubject,
+}: ContactFormSectionProps) {
+  const toast = useToast();
+  const [formSubmitted, setFormSubmitted] = useState(false);
   const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    phone: '',
-    subject: selectedSubject || 'Residential Solar',
-    message: '',
-  })
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    subject: selectedSubject || "Residential Solar",
+    message: "",
+  });
 
   useEffect(() => {
     if (selectedSubject) {
-      setFormData((prev) => ({ ...prev, subject: selectedSubject }))
+      setFormData((prev) => ({ ...prev, subject: selectedSubject }));
     }
-  }, [selectedSubject])
+  }, [selectedSubject]);
 
-  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
-    if (name === 'subject' && setSelectedSubject) {
-      setSelectedSubject(value)
+  const handleInputChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (name === "subject" && setSelectedSubject) {
+      setSelectedSubject(value);
     }
-  }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
+    e.preventDefault();
+    setIsSubmitting(true);
     try {
-      const form = new FormData()
-      form.append("access_key", "a7519716-2587-431c-8bdb-7bcfce010f90")
-      form.append("name", `${formData.firstName} ${formData.lastName}`)
-      form.append("email", formData.email)
-      form.append("phone", formData.phone)
-      form.append("subject", formData.subject)
-      form.append("message", formData.message)
+      const form = new FormData();
+      form.append("access_key", "a7519716-2587-431c-8bdb-7bcfce010f90");
+      form.append("name", `${formData.firstName} ${formData.lastName}`);
+      form.append("email", formData.email);
+      form.append("phone", formData.phone);
+      form.append("subject", formData.subject);
+      form.append("message", formData.message);
 
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        body: form
-      })
-      const data = await response.json()
+        body: form,
+      });
+      const data = await response.json();
       if (data.success) {
-        setFormSubmitted(true)
-        toast.success("Message sent successfully! Our team will contact you shortly.")
+        setFormSubmitted(true);
+        toast.success(
+          "Message sent successfully! Our team will contact you shortly.",
+        );
       } else {
-        toast.error("Something went wrong. Please try again.")
+        toast.error("Something went wrong. Please try again.");
       }
     } catch (err) {
-      toast.error("Network error. Please try again.")
+      toast.error("Network error. Please try again.");
     } finally {
-      setIsSubmitting(false)
+      setIsSubmitting(false);
     }
-  }
+  };
 
   return (
-    <section id="contact" className="py-12 md:py-20 bg-slate-50 relative overflow-hidden">
+    <section
+      id="contact"
+      className="py-12 md:py-20 bg-slate-50 relative overflow-hidden"
+    >
       {/* Background patterns */}
       <div
         className="absolute inset-0 opacity-[0.2] pointer-events-none"
         style={{
-          backgroundImage: 'radial-gradient(#1B74BB 1px, transparent 1px)',
-          backgroundSize: '32px 32px',
+          backgroundImage: "radial-gradient(#1B74BB 1px, transparent 1px)",
+          backgroundSize: "32px 32px",
         }}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16 items-start">
-
           {/* Left Column: Contact info & Coverage details */}
           <div className="lg:col-span-5 space-y-6 md:space-y-8 text-left">
             <div>
@@ -90,7 +101,6 @@ export default function ContactFormSection({ selectedSubject, setSelectedSubject
               <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight mb-4">
                 How Can We Help You Today?
               </h2>
-          
             </div>
 
             {/* Info Cards Grid */}
@@ -101,11 +111,18 @@ export default function ContactFormSection({ selectedSubject, setSelectedSubject
                   <Phone className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="text-slate-900 text-[10px] font-black uppercase tracking-wider mb-1">Call Hotline</h4>
-                  <a href="tel:61435359431" className="text-slate-800 font-extrabold text-sm hover:text-[#1B74BB] transition">
+                  <h4 className="text-slate-900 text-[10px] font-black uppercase tracking-wider mb-1">
+                    Call Hotline
+                  </h4>
+                  <a
+                    href="tel:61435359431"
+                    className="text-slate-800 font-extrabold text-sm hover:text-[#1B74BB] transition"
+                  >
                     +61 435 359 431
                   </a>
-                  <p className="text-slate-900 text-xs mt-0.5 font-semibold">Call us Mon–Fri, closes 5pm</p>
+                  <p className="text-slate-900 text-xs mt-0.5 font-semibold">
+                    Call us Mon–Fri, closes 5pm
+                  </p>
                 </div>
               </div>
 
@@ -115,11 +132,18 @@ export default function ContactFormSection({ selectedSubject, setSelectedSubject
                   <Mail className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="text-slate-900 text-[10px] font-black uppercase tracking-wider mb-1">Send Email</h4>
-                  <a href="mailto:info@solearth.com.au" className="text-slate-800 font-extrabold text-sm hover:text-[#1B74BB] transition">
-                    info@solearth.com.au
+                  <h4 className="text-slate-900 text-[10px] font-black uppercase tracking-wider mb-1">
+                    Send Email
+                  </h4>
+                  <a
+                    href="mailto:info@solearthenergy.com.au"
+                    className="text-slate-800 font-extrabold text-sm hover:text-[#1B74BB] transition"
+                  >
+                    info@solearthenergy.com.au
                   </a>
-                  <p className="text-slate-900 text-xs mt-0.5 font-semibold">Response within 24 hours</p>
+                  <p className="text-slate-900 text-xs mt-0.5 font-semibold">
+                    Response within 24 hours
+                  </p>
                 </div>
               </div>
 
@@ -129,11 +153,15 @@ export default function ContactFormSection({ selectedSubject, setSelectedSubject
                   <MapPin className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="text-slate-900 text-[10px] font-black uppercase tracking-wider mb-1">Head Office — Norwest</h4>
+                  <h4 className="text-slate-900 text-[10px] font-black uppercase tracking-wider mb-1">
+                    Head Office — Norwest
+                  </h4>
                   <p className="text-slate-800 font-extrabold text-sm leading-tight">
                     Suite 20/1 Maitland Pl
                   </p>
-                  <p className="text-slate-600 text-xs mt-0.5 font-semibold">Norwest NSW 2153, Australia</p>
+                  <p className="text-slate-600 text-xs mt-0.5 font-semibold">
+                    Norwest NSW 2153, Australia
+                  </p>
                 </div>
               </div>
             </div>
@@ -163,7 +191,9 @@ export default function ContactFormSection({ selectedSubject, setSelectedSubject
                   >
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       <div className="flex flex-col gap-1.5">
-                        <label className="text-xs font-black text-slate-900 uppercase tracking-wider">First Name *</label>
+                        <label className="text-xs font-black text-slate-900 uppercase tracking-wider">
+                          First Name *
+                        </label>
                         <input
                           type="text"
                           name="firstName"
@@ -175,7 +205,9 @@ export default function ContactFormSection({ selectedSubject, setSelectedSubject
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
-                        <label className="text-xs font-black text-slate-900 uppercase tracking-wider">Last Name *</label>
+                        <label className="text-xs font-black text-slate-900 uppercase tracking-wider">
+                          Last Name *
+                        </label>
                         <input
                           type="text"
                           name="lastName"
@@ -190,7 +222,9 @@ export default function ContactFormSection({ selectedSubject, setSelectedSubject
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       <div className="flex flex-col gap-1.5">
-                        <label className="text-xs font-black text-slate-900 uppercase tracking-wider">Email Address *</label>
+                        <label className="text-xs font-black text-slate-900 uppercase tracking-wider">
+                          Email Address *
+                        </label>
                         <input
                           type="email"
                           name="email"
@@ -202,7 +236,9 @@ export default function ContactFormSection({ selectedSubject, setSelectedSubject
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
-                        <label className="text-xs font-black text-slate-900 uppercase tracking-wider">Contact Number *</label>
+                        <label className="text-xs font-black text-slate-900 uppercase tracking-wider">
+                          Contact Number *
+                        </label>
                         <input
                           type="tel"
                           name="phone"
@@ -216,24 +252,58 @@ export default function ContactFormSection({ selectedSubject, setSelectedSubject
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-xs font-black text-slate-900 uppercase tracking-wider">Subject / Area of Interest *</label>
+                      <label className="text-xs font-black text-slate-900 uppercase tracking-wider">
+                        Subject / Area of Interest *
+                      </label>
                       <select
                         name="subject"
                         value={formData.subject}
                         onChange={handleInputChange}
                         className="w-full px-5 py-3.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-[#1B74BB] focus:ring-4 focus:ring-[#1B74BB]/5 outline-none transition-all duration-200 text-slate-800 font-semibold text-sm cursor-pointer"
                       >
-                        <option value="Residential Solar" className="text-slate-850 bg-white">Residential Solar Power</option>
-                        <option value="Commercial Solar" className="text-slate-850 bg-white">Commercial &amp; Industrial Solar</option>
-                        <option value="Battery Storage" className="text-slate-850 bg-white">Solar Battery Storage (Tesla, BYD)</option>
-                        <option value="System Upgrade" className="text-slate-850 bg-white">Upgrade / Expand Existing System</option>
-                        <option value="Maintenance" className="text-slate-850 bg-white">Service, Repair or Maintenance</option>
-                        <option value="General" className="text-slate-850 bg-white">General Inquiry</option>
+                        <option
+                          value="Residential Solar"
+                          className="text-slate-850 bg-white"
+                        >
+                          Residential Solar Power
+                        </option>
+                        <option
+                          value="Commercial Solar"
+                          className="text-slate-850 bg-white"
+                        >
+                          Commercial &amp; Industrial Solar
+                        </option>
+                        <option
+                          value="Battery Storage"
+                          className="text-slate-850 bg-white"
+                        >
+                          Solar Battery Storage (Tesla, BYD)
+                        </option>
+                        <option
+                          value="System Upgrade"
+                          className="text-slate-850 bg-white"
+                        >
+                          Upgrade / Expand Existing System
+                        </option>
+                        <option
+                          value="Maintenance"
+                          className="text-slate-850 bg-white"
+                        >
+                          Service, Repair or Maintenance
+                        </option>
+                        <option
+                          value="General"
+                          className="text-slate-850 bg-white"
+                        >
+                          General Inquiry
+                        </option>
                       </select>
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-xs font-black text-slate-900 uppercase tracking-wider">Your Message *</label>
+                      <label className="text-xs font-black text-slate-900 uppercase tracking-wider">
+                        Your Message *
+                      </label>
                       <textarea
                         name="message"
                         required
@@ -251,7 +321,9 @@ export default function ContactFormSection({ selectedSubject, setSelectedSubject
                         disabled={isSubmitting}
                         className="w-full flex items-center justify-center rounded-xl bg-[#1B74BB] hover:bg-[#003375] transition-colors py-4 px-6 text-white font-extrabold text-sm tracking-wider uppercase gap-2 cursor-pointer shadow-md hover:shadow-lg active:scale-[0.99] border-none disabled:opacity-75 disabled:cursor-not-allowed"
                       >
-                        <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
+                        <span>
+                          {isSubmitting ? "Sending..." : "Send Message"}
+                        </span>
                         <Send className="w-4 h-4" />
                       </button>
                     </div>
@@ -266,21 +338,31 @@ export default function ContactFormSection({ selectedSubject, setSelectedSubject
                     <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-6 shadow-sm border border-emerald-200">
                       <CheckCircle2 className="w-8 h-8 text-emerald-600" />
                     </div>
-                    <h3 className="text-2xl md:text-3xl font-black text-slate-900 mb-3">Message Received!</h3>
+                    <h3 className="text-2xl md:text-3xl font-black text-slate-900 mb-3">
+                      Message Received!
+                    </h3>
                     <p className="text-slate-600 max-w-md mb-8 text-sm leading-relaxed font-semibold">
-                      Thank you, <span className="font-semibold text-slate-800">{formData.firstName}</span>. Your inquiry regarding <span className="font-semibold text-slate-800">{formData.subject}</span> has been received. We'll get back to you shortly.
+                      Thank you,{" "}
+                      <span className="font-semibold text-slate-800">
+                        {formData.firstName}
+                      </span>
+                      . Your inquiry regarding{" "}
+                      <span className="font-semibold text-slate-800">
+                        {formData.subject}
+                      </span>{" "}
+                      has been received. We'll get back to you shortly.
                     </p>
                     <button
                       onClick={() => {
-                        setFormSubmitted(false)
+                        setFormSubmitted(false);
                         setFormData({
-                          firstName: '',
-                          lastName: '',
-                          email: '',
-                          phone: '',
-                          subject: 'Residential Solar',
-                          message: '',
-                        })
+                          firstName: "",
+                          lastName: "",
+                          email: "",
+                          phone: "",
+                          subject: "Residential Solar",
+                          message: "",
+                        });
                       }}
                       className="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold tracking-wider uppercase rounded-xl transition-all cursor-pointer border-none"
                     >
@@ -291,9 +373,8 @@ export default function ContactFormSection({ selectedSubject, setSelectedSubject
               </AnimatePresence>
             </motion.div>
           </div>
-
         </div>
       </div>
     </section>
-  )
+  );
 }

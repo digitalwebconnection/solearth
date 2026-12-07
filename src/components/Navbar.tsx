@@ -1282,7 +1282,7 @@ export default function Navbar() {
                   </span>
                 </a>
                 <a
-                  href="mailto:info@solearth.com.au"
+                  href="mailto:info@solearthenergy.com.au"
                   className="flex flex-col items-center justify-center p-3 rounded-xl bg-white border border-slate-200 hover:border-[#1B74BB] hover:shadow-md transition group text-center"
                 >
                   <Mail className="w-4.5 h-4.5 text-blue-500 mb-1 group-hover:scale-110 transition-transform" />
@@ -1290,7 +1290,7 @@ export default function Navbar() {
                     Email Us
                   </span>
                   <span className="text-[11px] font-bold text-slate-800 truncate max-w-full">
-                    info@solearth...
+                    info@solearthenergy...
                   </span>
                 </a>
               </div>

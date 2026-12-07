@@ -1,18 +1,7 @@
 import { motion } from 'framer-motion';
 
-// Battery Partners
-import battery1 from '../../assets/Battery Partners/1.webp';
-import battery2 from '../../assets/Battery Partners/2.webp';
-import battery3 from '../../assets/Battery Partners/3.webp';
-import battery4 from '../../assets/Battery Partners/4.webp';
-import battery5 from '../../assets/Battery Partners/5.webp';
-
-// Inverters
-import inverter1 from '../../assets/Inverters/1.webp';
-import inverter2 from '../../assets/Inverters/2.webp';
-import inverter3 from '../../assets/Inverters/3.webp';
-import inverter4 from '../../assets/Inverters/4.webp';
-import inverter5 from '../../assets/Inverters/5.webp';
+// Exclusive Battery Partner
+import foxessUnit from '../../assets/FoxESS/2.webp';
 
 // Panels
 import panel1 from '../../assets/Panel/1.webp';
@@ -21,23 +10,7 @@ import panel3 from '../../assets/Panel/3.webp';
 import panel4 from '../../assets/Panel/4.webp';
 import panel5 from '../../assets/Panel/5.webp';
 
-const BRANDS = [
-  {
-    category: 'Battery Partners',
-    color: '#1B74BB',
-    logos: [battery1, battery2, battery3, battery4, battery5],
-  },
-  {
-    category: 'Smart Inverter Brands',
-    color: '#059669',
-    logos: [inverter1, inverter2, inverter3, inverter4, inverter5],
-  },
-  {
-    category: 'Premium Solar Panels',
-    color: '#D97706',
-    logos: [panel1, panel2, panel3, panel4, panel5],
-  },
-];
+const PANEL_LOGOS = [panel1, panel2, panel3, panel4, panel5];
 
 export default function BrandPartnersSection() {
   return (
@@ -53,15 +26,15 @@ export default function BrandPartnersSection() {
           className="text-center mb-16"
         >
           <p className="text-xs font-black uppercase tracking-[0.35em] text-[#1B74BB] mb-4">
-            Trusted Technology Partners
+            Exclusive Battery Specialisation
           </p>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-[#022D62] leading-tight">
-            Powered By{' '}
-            <span className="text-[#1B74BB]">Leading Solar Brands</span>
+            Built Around{' '}
+            <span className="text-[#1B74BB]">FoxESS Energy Storage</span>
           </h2>
           <p className="text-slate-900 text-sm sm:text-base max-w-2xl mx-auto mt-5 leading-relaxed">
-            We partner with globally trusted manufacturers to deliver reliable solar systems built for
-            performance, efficiency, and long-term energy savings.
+            Solearth Energy focuses exclusively on FoxESS battery and hybrid inverter installations,
+            integrating seamlessly with CEC-approved solar panels across Sydney and New South Wales.
           </p>
 
           {/* Decorative divider */}
@@ -75,53 +48,83 @@ export default function BrandPartnersSection() {
         </motion.div>
 
         {/* ── BOTTOM LOGOS BLOCK ──────────────────────────────── */}
-        <div className="space-y-4 md:space-y-10">
-          {BRANDS.map((group, gi) => (
-            <motion.div
-              key={group.category}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: gi * 0.12 }}
-            >
-              {/* Category label row */}
-              <div className="flex items-center gap-4 mb-6">
-                <span
-                  className="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full border"
-                  style={{
-                    color: group.color,
-                    borderColor: group.color + '40',
-                    backgroundColor: group.color + '10',
-                  }}
-                >
-                  Trusted Partner
-                </span>
-                <span className="font-extrabold text-[#022D62] text-sm sm:text-xl">
-                  {group.category}
-                </span>
-                <div className="flex-1 h-px bg-slate-100" />
-              </div>
+        <div className="space-y-8 md:space-y-12">
+          {/* Exclusive FoxESS Battery & Hybrid Inverter Spotlight */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="flex items-center gap-4 mb-6">
+              <span className="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full border border-[#1B74BB]/40 bg-[#1B74BB]/10 text-[#1B74BB]">
+                Exclusive Battery Partner
+              </span>
+              <span className="font-extrabold text-[#022D62] text-sm sm:text-xl">
+                FoxESS Battery &amp; Hybrid Inverter Systems
+              </span>
+              <div className="flex-1 h-px bg-slate-100" />
+            </div>
 
-              {/* Logo cards */}
-              <div className="grid grid-cols-3 sm:grid-cols-5 gap-4">
-                {group.logos.map((logo, idx) => (
-                  <motion.div
-                    key={idx}
-                    whileHover={{ y: -5, boxShadow: '0 10px 30px rgba(0,0,0,0.08)' }}
-                    transition={{ duration: 0.2 }}
-                    className="flex items-center justify-center h-20 sm:h-28 rounded-2xl bg-slate-50 border border-slate-100 hover:border-slate-200 transition-colors "
-                  >
-                    <img
-                      src={logo}
-                      alt={`${group.category} logo ${idx + 1}`}
-                      loading="lazy"
-                      className="max-h-20 w-auto object-contain"
-                    />
-                  </motion.div>
-                ))}
+            <div className="rounded-2xl bg-[#0a1f44] text-white p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 border border-[#1B74BB]/30 shadow-md">
+              <div className="space-y-2 max-w-xl text-center sm:text-left">
+                <span className="inline-block text-[11px] font-black uppercase tracking-widest text-[#FCC200]">
+                  100% FoxESS Dedicated
+                </span>
+                <h3 className="text-2xl font-serif font-bold text-white">
+                  One Battery Ecosystem. Specialist Mastery.
+                </h3>
+                <p className="text-sm text-slate-200 leading-relaxed">
+                  Every battery system we install is FoxESS—giving Sydney &amp; NSW homeowners
+                  proven product familiarity, clean installation workmanship, and ongoing support.
+                </p>
               </div>
-            </motion.div>
-          ))}
+              <div className="shrink-0 w-28 h-28 rounded-2xl bg-white/10 border border-white/15 p-3 flex items-center justify-center">
+                <img
+                  src={foxessUnit}
+                  alt="FoxESS residential battery storage unit"
+                  loading="lazy"
+                  className="max-h-full w-auto object-contain"
+                />
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Compatible Premium Solar Panels */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.12 }}
+          >
+            <div className="flex items-center gap-4 mb-6">
+              <span className="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full border border-[#D97706]/40 bg-[#D97706]/10 text-[#D97706]">
+                Compatible Panels
+              </span>
+              <span className="font-extrabold text-[#022D62] text-sm sm:text-xl">
+                CEC-Approved Solar Panels
+              </span>
+              <div className="flex-1 h-px bg-slate-100" />
+            </div>
+
+            <div className="grid grid-cols-3 sm:grid-cols-5 gap-4">
+              {PANEL_LOGOS.map((logo, idx) => (
+                <motion.div
+                  key={idx}
+                  whileHover={{ y: -5, boxShadow: '0 10px 30px rgba(0,0,0,0.08)' }}
+                  transition={{ duration: 0.2 }}
+                  className="flex items-center justify-center h-20 sm:h-28 rounded-2xl bg-slate-50 border border-slate-100 hover:border-slate-200 transition-colors"
+                >
+                  <img
+                    src={logo}
+                    alt={`CEC-Approved Solar Panel partner logo ${idx + 1}`}
+                    loading="lazy"
+                    className="max-h-20 w-auto object-contain"
+                  />
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
         </div>
 
         {/* ── BOTTOM TRUST STRIP ──────────────────────────────── */}

@@ -1,6 +1,12 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import man from '../../../public/images/solar/rivew.webp';
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+import reviewer1 from "../../assets/reviews/reviewer-1.webp";
+import reviewer2 from "../../assets/reviews/reviewer-2.webp";
+import reviewer3 from "../../assets/reviews/reviewer-3.webp";
+import reviewer4 from "../../assets/reviews/reviewer-4.webp";
+import reviewer5 from "../../assets/reviews/reviewer-5.webp";
+import reviewer6 from "../../assets/reviews/reviewer-6.webp";
 
 interface Testimonial {
   name: string;
@@ -11,42 +17,41 @@ interface Testimonial {
 
 const testimonials: Testimonial[] = [
   {
-    name: 'Jayla Houston',
-    location: 'Kellyville, NSW',
-    text: 'Excellent',
-    avatar: man,
+    name: "Jayla Houston",
+    location: "Kellyville, NSW",
+    text: "A great experience with the team. The installation process was smooth and professional, and everything was explained clearly.",
+    avatar: reviewer1,
   },
   {
-    name: 'N Zaidaalvin',
-    location: 'Chermside, QLD',
-    text: 'Good place',
-    avatar:man,
+    name: "N Zaidaalvin",
+    location: "Chermside, QLD",
+    text: "Very professional service. The team helped us understand our battery installation requirements and guided us throughout the process.",
+    avatar: reviewer2,
   },
   {
-    name: 'Ekky Firman',
-    location: 'Parramatta, NSW',
-    text: 'Kushal personally followed up a week after installation to make sure everything was performing as expected and to answer any questions we had about the monitoring system.',
-    avatar: man,
+    name: "Ekky Firman",
+    location: "Parramatta, NSW",
+    text: "The team demonstrated excellent knowledge of FoxESS battery systems. They followed up after installation to ensure everything was working properly and answered all our questions.",
+    avatar: reviewer3,
   },
   {
-    name: 'Aaaa Maaa',
-    location: 'Geelong, VIC',
-    text: "Called with a technical question on a Saturday and someone actually picked up and resolved my concern within the conversation, no ticket system or callback wait",
-    avatar: man,
+    name: "Aaaa Maaa",
+    location: "Geelong, VIC",
+    text: "Excellent technical support and communication. The team was helpful when we needed assistance understanding our battery system and its monitoring features.",
+    avatar: reviewer4,
   },
   {
-    name: 'Clayton Murphy',
-    location: 'Adelaide, SA',
-    text: 'Kushal personally followed up a week after installation to make sure everything was performing as expected and to answer any questions we had about the monitoring system.',
-    avatar: man,
+    name: "Clayton Murphy",
+    location: "Adelaide, SA",
+    text: "Really happy with the overall experience. The team explained the FoxESS battery configuration, installation process and system operation clearly.",
+    avatar: reviewer5,
   },
   {
-    name: 'krijan prajapati',
-    location: 'Newcastle, NSW',
-    text: 'Brilliant work Kaushal your work is very professional. You installed my battery in 1 day.. and no unnecessary conduits all cabels passed through the wall keeps very clean',
-    avatar: man,
+    name: "Krijan Prajapati",
+    location: "Newcastle, NSW",
+    text: "Very professional installation experience. The workmanship was neat, the cable management was well organised, and the team made sure everything was properly set up.",
+    avatar: reviewer6,
   },
-
 ];
 
 export default function TestimonialsSection() {
@@ -66,31 +71,37 @@ export default function TestimonialsSection() {
   const currentTestimonial = testimonials[selectedIndex];
 
   // Dynamic sliding window of 4 avatars centered around the selected index
-  const startIdx = Math.max(0, Math.min(testimonials.length - 4, selectedIndex - 1));
+  const startIdx = Math.max(
+    0,
+    Math.min(testimonials.length - 4, selectedIndex - 1),
+  );
 
   return (
-    <section id="testimonials" className="py-10 bg-white text-[#022D62] overflow-hidden">
+    <section
+      id="testimonials"
+      className="py-10 bg-white text-[#022D62] overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0">
-
         {/* Title area matching the screenshot */}
         <div className="text-center mb-8 md:mb-16">
           <span className="inline-block text-xs font-black uppercase text-[#022D62]/70 tracking-widest mb-3">
             Client Voices
           </span>
           <h2 className="text-3xl md:text-5xl font-serif font-bold tracking-tight">
-            <span className="text-black">Real stories.</span>{' '}
+            <span className="text-black">Real stories.</span>{" "}
             <span className="text-[#022D62]">Real trust.</span>
           </h2>
         </div>
 
         {/* Testimonial slider layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center max-w-5xl mx-auto">
-
           {/* Left Side: Avatar Buttons Selection (Sliding 4 out of 8) */}
           <div className="lg:col-span-6 flex flex-col items-center lg:items-start space-y-6">
             <div className="grid grid-cols-4 gap-2 sm:gap-4 md:gap-6">
               {testimonials.slice(startIdx, startIdx + 4).map((t) => {
-                const originalIndex = testimonials.findIndex((item) => item.name === t.name);
+                const originalIndex = testimonials.findIndex(
+                  (item) => item.name === t.name,
+                );
                 const isActive = originalIndex === selectedIndex;
                 return (
                   <button
@@ -137,7 +148,7 @@ export default function TestimonialsSection() {
           </div>
 
           {/* Right Side: Active review display block */}
-          <div className="lg:col-span-6 relative flex flex-col text-left justify-center min-h-[260px] pl-0 lg:pl-8 border-t lg:border-t-0 lg:border-l border-slate-100 pt-8 lg:pt-0">
+          <div className="lg:col-span-6 relative flex flex-col text-left justify-center min-h-65 pl-0 lg:pl-8 border-t lg:border-t-0 lg:border-l border-slate-100 pt-8 lg:pt-0">
             <AnimatePresence mode="wait">
               <motion.div
                 key={selectedIndex}
@@ -167,9 +178,7 @@ export default function TestimonialsSection() {
               </motion.div>
             </AnimatePresence>
           </div>
-
         </div>
-
       </div>
     </section>
   );

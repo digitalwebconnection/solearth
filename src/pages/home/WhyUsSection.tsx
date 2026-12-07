@@ -1,46 +1,49 @@
 import PixelTransition from '../../components/PixelTransition';
-import { Award, FileText, Zap, Handshake, CheckCircle2, Map } from 'lucide-react';
-import cecInstaller from '../../assets/downloaded-images/cec-installer.webp';
-import scienceBehindSolar from '../../assets/downloaded-images/science-behind-solar.webp';
-
+import { Target, Wrench, Cpu, ShieldCheck, MessageSquare, HeadphonesIcon } from 'lucide-react';
+import showcaseBatteries from '../../assets/FoxESS/showcase-batteries.webp';
+import showcaseComplete from '../../assets/FoxESS/showcase-complete.webp';
+import phase1Img from '../../assets/FoxESS/phase-01-assessment.webp';
+import phase2Img from '../../assets/FoxESS/phase-02-design.webp';
+import phase3Img from '../../assets/FoxESS/phase-03-installation.webp';
+import phase4Img from '../../assets/FoxESS/phase-04-commissioning.webp';
 
 const reasons = [
   {
-    title: 'CEC Accredited Installers',
-    desc: 'All our engineers are Clean Energy Council accredited, ensuring the highest installation standards.',
-    icon: Award,
-    image: cecInstaller
+    title: '100% FoxESS Specialisation',
+    desc: "We don't divide our battery installation attention across competing brands. FoxESS is our exclusive battery installation speciality.",
+    icon: Target,
+    image: showcaseBatteries,
   },
   {
-    title: 'Government Rebates Applied',
-    desc: 'We handle all the paperwork so you automatically receive maximum STC government rebates.',
-    icon: FileText,
-    image: '/images/solar/solar-residential-house.webp'
+    title: 'Hands-On Installation Experience',
+    desc: 'Every battery installation we complete is based on FoxESS. Our experience comes from working with the products in real homes, not simply reading product brochures.',
+    icon: Wrench,
+    image: phase3Img,
   },
   {
-    title: 'Premium Tier-1 Panels',
-    desc: 'We only install Tier-1 bankable solar panels with proven performance and longevity.',
-    icon: Zap,
-    image: '/images/solar/solar-panel-rooftop.webp'
+    title: 'Expert System Configuration',
+    desc: 'We understand battery sizing, inverter compatibility, existing solar systems, backup requirements and electrical configurations.',
+    icon: Cpu,
+    image: phase2Img,
   },
   {
-    title: 'After-Sales Support',
-    desc: 'Our dedicated support team is available 7 days a week for monitoring, servicing and advice.',
-    icon: Handshake,
-    image: '/images/solar/solar-engineer-panel.webp'
+    title: 'Professional Workmanship',
+    desc: 'We take pride in neat cable management, correct equipment positioning, electrical safety and compliant workmanship.',
+    icon: ShieldCheck,
+    image: showcaseComplete,
   },
   {
-    title: 'Transparent Pricing',
-    desc: 'No hidden fees. What you see in our quote is exactly what you pay — guaranteed.',
-    icon: CheckCircle2,
-    image: scienceBehindSolar
+    title: 'Dedicated Customer Support',
+    desc: 'Speak directly with someone who understands the FoxESS system you are purchasing, rather than being passed between unfamiliar teams.',
+    icon: MessageSquare,
+    image: phase1Img,
   },
   {
-    title: 'Local Australian Company',
-    desc: 'Proudly Australian-owned and operated with offices in NSW and QLD.',
-    icon: Map,
-    image: '/images/solar/solar-aerial-farm.webp'
-  }
+    title: 'Support Beyond Installation',
+    desc: 'Our relationship does not end when installation is complete. We help you understand your FoxESS system and stay available when you need assistance.',
+    icon: HeadphonesIcon,
+    image: phase4Img,
+  },
 ];
 
 export default function WhyUsSection() {
@@ -52,14 +55,15 @@ export default function WhyUsSection() {
         <div className="text-center mb-16 space-y-4">
           <div className="flex items-center justify-center space-x-2.5">
             <span className="h-0.5 w-8 bg-[#FCC200] rounded-full" />
-            <span className="text-xs font-bold text-[#1B74BB] uppercase tracking-widest">Our Advantage</span>
+            <span className="text-xs font-bold text-[#1B74BB] uppercase tracking-widest">OUR ADVANTAGE</span>
             <span className="h-0.5 w-8 bg-[#FCC200] rounded-full" />
           </div>
           <h2 className="text-3xl md:text-5xl font-serif max-w-3xl mx-auto font-bold leading-tight text-[#0a1f44] tracking-tight">
-            Why Australians Choose SolEarth for Smart Energy Solutions 
+            Why Choose Solearth for FoxESS Battery Installations?
           </h2>
           <p className="text-sm md:text-base leading-relaxed text-slate-900 max-w-7xl mx-auto">
-        Thousands of Australians trust SolEarth for reliable solar solutions, expert installation and long-term energy savings.   </p>
+            Discover the difference of working with a dedicated FoxESS battery installation specialist.
+          </p>
         </div>
 
         {/* Reasons Grid with Pixel Transition Cards */}
@@ -110,13 +114,13 @@ export default function WhyUsSection() {
                     <h3 className="text-2xl md:text-3xl font-serif font-semibold text-white tracking-tight mb-2">
                       {r.title}
                     </h3>
-                    <p className="text-sm md:text-base leading-relaxed text-slate-900">
+                    <p className="text-sm md:text-base leading-relaxed text-slate-200">
                       {r.desc}
                     </p>
                   </div>
 
                   <div className="flex items-center gap-1.5 text-[#28A8E4] text-[10px] font-black uppercase tracking-wider mt-4">
-                    <span>SolEarth Certified</span>
+                    <span>FoxESS Specialist Standard</span>
                     <span className="w-1.5 h-1.5 rounded-full bg-[#FCC200]" />
                   </div>
                 </div>

@@ -84,7 +84,7 @@ const SERVICES_LIST = [
     icon: BatteryCharging,
     title: 'Battery Storage Solutions',
     desc: 'Store surplus solar power generated during peak sun hours for evening operation or blackout protection.',
-    features: ['Tesla Powerwall compatible', 'Blackout backup configurations', 'Smart energy management software'],
+    features: ['FoxESS hybrid & AC-coupled compatible', 'Blackout backup configurations', 'Smart energy management software'],
   },
   {
     text: 'Inverter Installation',
@@ -100,7 +100,7 @@ const SERVICES_LIST = [
     icon: RefreshCw,
     title: 'Solar Inverter Replacement',
     desc: 'Upgrade aging or faulty string inverters to restore your system output and unlock advanced smart home features.',
-    features: ['Quick diagnostic assessment', 'Premium replacement brands', 'Grid re-certification'],
+    features: ['Quick diagnostic assessment', 'FoxESS hybrid inverter upgrades', 'Grid re-certification'],
   },
   {
     text: 'EV Charging',

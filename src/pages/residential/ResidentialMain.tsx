@@ -26,6 +26,10 @@ export default function ResidentialMain() {
       <Helmet>
         <title>{seoTitle}</title>
         <meta name="description" content={seoDescription} />
+        <link rel="canonical" href={`https://solearthenergy.com.au/residential/${slug}`} />
+        <meta property="og:title" content={seoTitle} />
+        <meta property="og:description" content={seoDescription} />
+        <meta property="og:url" content={`https://solearthenergy.com.au/residential/${slug}`} />
       </Helmet>
       <ResidentialHero
         title={pageData.title}

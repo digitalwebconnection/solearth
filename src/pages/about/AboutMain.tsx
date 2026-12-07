@@ -14,6 +14,10 @@ export default function AboutMain() {
       <Helmet>
         <title>About Us | SolEarth Energy Australia</title>
         <meta name="description" content="Discover SolEarth Energy's mission, values, and our commitment to bringing clean, reliable, and sustainable solar energy solutions to homes and businesses across Australia." />
+        <link rel="canonical" href="https://solearthenergy.com.au/about" />
+        <meta property="og:title" content="About Us | SolEarth Energy Australia" />
+        <meta property="og:description" content="Discover SolEarth Energy's mission, values, and our commitment to bringing clean, reliable, and sustainable solar energy solutions to homes and businesses across Australia." />
+        <meta property="og:url" content="https://solearthenergy.com.au/about" />
       </Helmet>
       <AboutHero />
       <AboutStory />

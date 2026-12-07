@@ -63,6 +63,10 @@ const ProductDetailMain: React.FC = () => {
       <Helmet>
         <title>{product.seo.metaTitle}</title>
         <meta name="description" content={product.seo.metaDescription} />
+        <link rel="canonical" href={`https://solearthenergy.com.au/product/${slug}`} />
+        <meta property="og:title" content={product.seo.metaTitle} />
+        <meta property="og:description" content={product.seo.metaDescription} />
+        <meta property="og:url" content={`https://solearthenergy.com.au/product/${slug}`} />
         <meta
           name="keywords"
           content={[

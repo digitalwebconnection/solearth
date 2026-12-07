@@ -2,26 +2,26 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Check } from 'lucide-react';
 import { useToast } from '../ui/Toast';
-import solarPanelImg from '../../assets/solar_panel_render.webp';
-import expandingSolarImg from '../../assets/expanding_solar.webp';
-import solarBatteryImg from '../../assets/solar_battery_hybrid.webp';
-import batteryStorageImg from '../../assets/battery_storage.webp';
-import allBatteryNew from '../../assets/downloaded-images/all-battery-new.webp';
-import batteryNew from '../../assets/downloaded-images/battery-new.webp';
-import smartCubeAllInOne from '../../assets/downloaded-images/smart-cube-all-in-one.webp';
+import showcaseBatteries from '../../assets/FoxESS/showcase-batteries.webp';
+import showcaseInverters from '../../assets/FoxESS/showcase-inverters.webp';
+import showcaseModular from '../../assets/FoxESS/showcase-modular.webp';
+import showcaseComplete from '../../assets/FoxESS/showcase-complete.webp';
+import foxessIsolatedBattery from '../../assets/FoxESS/foxess-isolated-battery.webp';
+import foxessIsolatedInverter from '../../assets/FoxESS/foxess-isolated-inverter.webp';
+import foxessIsolatedModular from '../../assets/FoxESS/foxess-isolated-modular.webp';
 
 const tabImageMap: Record<string, string> = {
-  'new-solar': solarPanelImg,
-  'expand-solar': expandingSolarImg,
-  'solar-battery': solarBatteryImg,
-  'only-battery': batteryStorageImg,
+  'new-foxess-battery': showcaseBatteries,
+  'add-battery-existing': showcaseModular,
+  'new-solar-foxess': showcaseComplete,
+  'upgrade-battery': showcaseInverters,
 };
 
 const OPTION_TABS = [
-  { id: 'new-solar', label: 'New Solar System' },
-  { id: 'expand-solar', label: 'Expanding existing Solar System' },
-  { id: 'solar-battery', label: 'New Solar System & Solar Battery' },
-  { id: 'only-battery', label: 'I Have Solar & Just need Battery' },
+  { id: 'new-foxess-battery', label: 'New FoxESS Battery Installation' },
+  { id: 'add-battery-existing', label: 'Adding a Battery to Existing Solar' },
+  { id: 'new-solar-foxess', label: 'New Solar & FoxESS Battery System' },
+  { id: 'upgrade-battery', label: 'Upgrade My Existing Battery System' },
 ];
 
 const staggerContainer = {
@@ -56,7 +56,7 @@ const formFieldVariants = {
 
 export default function InquirySection() {
   const toast = useToast();
-  const [selectedTab, setSelectedTab] = useState('new-solar');
+  const [selectedTab, setSelectedTab] = useState('new-foxess-battery');
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
@@ -104,7 +104,7 @@ export default function InquirySection() {
       } else {
         toast.error("Something went wrong. Please try again.");
       }
-    } catch (err) {
+    } catch {
       toast.error("Network error. Please try again.");
     } finally {
       setIsSubmitting(false);
@@ -148,7 +148,7 @@ export default function InquirySection() {
         className="absolute bottom-12 right-10 w-[400px] h-[400px] bg-[#1B74BB]/5 rounded-full blur-[110px] pointer-events-none"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-4 relative z-10">
         {/* Title */}
         <div className="text-center mb-10">
           <motion.h2
@@ -158,7 +158,7 @@ export default function InquirySection() {
             transition={{ type: 'spring', stiffness: 80, damping: 15 }}
             className="text-3xl md:text-5xl font-extrabold text-[#0a1f44] tracking-tight relative inline-block text-center"
           >
-            What are you looking for?
+            What FoxESS Solution Are <br /> You Looking For?
             {/* Animated Bottom Line */}
             <motion.div 
               initial={{ width: 0 }}
@@ -168,6 +168,12 @@ export default function InquirySection() {
               className="h-1 bg-linear-to-r from-[#28A8E4] to-[#1B74BB] mx-auto mt-4 rounded-full"
             />
           </motion.h2>
+          <p className="text-sm font-bold text-[#1B74BB] uppercase tracking-wider mt-5">
+            Your FoxESS Installation Starts Here.
+          </p>
+          <p className="text-sm md:text-base text-gray-700 max-w-5xl mx-auto mt-1.5 leading-relaxed">
+            Tell us about your energy requirements and our FoxESS installation specialists will help you find the right solution for your home.
+          </p>
         </div>
 
         {/* Categories Tab Selector with Staggered Entrance & Thumbnails */}
@@ -176,7 +182,7 @@ export default function InquirySection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:justify-center font-serif gap-3 md:gap-4 mb-10"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:justify-center font-serif gap-3 md:gap-2 mb-10"
         >
           {OPTION_TABS.map((tab) => {
             const isActive = selectedTab === tab.id;
@@ -187,7 +193,7 @@ export default function InquirySection() {
                 whileHover={{ scale: 1.03, y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setSelectedTab(tab.id)}
-                className={`px-5 py-3 rounded-xl text-xs md:text-sm font-bold border transition-all duration-300 relative overflow-hidden cursor-pointer flex items-center gap-2.5 ${
+                className={`px-2 py-3 rounded-lg text-xs md:text-sm font-bold border transition-all duration-300 relative overflow-hidden cursor-pointer flex items-center gap-2.5 ${
                   isActive
                     ? 'bg-[#1B74BB] text-white border-[#1B74BB] shadow-lg shadow-[#1B74BB]/20'
                     : 'bg-white text-gray-700 border-gray-400 hover:border-[#28A8E4] hover:text-[#1B74BB] hover:shadow-md'
@@ -211,17 +217,17 @@ export default function InquirySection() {
         </motion.div>
 
         {/* Content Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12  items-stretch">
           
           {/* Left Column (Desktop) / Top Column (Mobile): Inquiry Form Card with stagger fields */}
-          <div className="lg:col-span-7 lg:order-1 order-first">
+          <div className="lg:col-span-7 lg:order-1 order-first flex">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
               onMouseMove={handleMouseMove}
-              className="bg-white rounded-lg border border-gray-300 p-5 sm:p-8 md:p-10 shadow-xl shadow-gray-700/70 hover:shadow-2xl hover:shadow-gray-600/50 transition-all duration-300 relative overflow-hidden group"
+              className="w-full bg-white  border border-gray-300 p-5 sm:p-8 md:p-10 shadow-xl shadow-gray-700/70 hover:shadow-2xl hover:shadow-gray-600/50 transition-all duration-300 relative overflow-hidden group"
             >
               {/* Spotlight Radial Glow */}
               <div 
@@ -297,7 +303,7 @@ export default function InquirySection() {
                         required
                         value={formData.address}
                         onChange={handleInputChange}
-                        placeholder="123 Renewable Ave, Brisbane QLD 4000"
+                        placeholder="Enter your suburb and postcode"
                         className="w-full px-5 py-3.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#1B74BB] focus:ring-4 focus:ring-[#1B74BB]/5 outline-none transition-all duration-200 text-gray-800 font-medium placeholder:text-gray-400"
                       />
                     </motion.div>
@@ -309,7 +315,7 @@ export default function InquirySection() {
                         className="flex items-center rounded-xl overflow-hidden bg-linear-to-r from-[#28A8E4] to-[#1B74BB] hover:opacity-95 transition-all duration-300 shadow-lg shadow-[#1B74BB]/15 hover:shadow-xl text-white group cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                       >
                         <span className="px-6 py-3.5 font-extrabold text-xs tracking-wider uppercase">
-                          {isSubmitting ? "Sending..." : "Send Message"}
+                          {isSubmitting ? "Sending..." : "GET MY FOXESS QUOTE"}
                         </span>
                         <span className="bg-[#0e4875] px-4 py-3.5 flex items-center justify-center self-stretch border-l border-white/10 group-hover:pl-5 group-hover:pr-3 transition-all duration-350">
                           <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1.5 transition-transform duration-300" />
@@ -347,8 +353,8 @@ export default function InquirySection() {
             </motion.div>
           </div>
 
-          {/* Right Column (Desktop) / Bottom Column (Mobile): Solar Panel Image with Parallax Particles */}
-          <div className="lg:col-span-5 lg:order-2 order-last flex justify-center relative mt-8 lg:mt-0">
+          {/* Right Column (Desktop) / Bottom Column (Mobile): Full-Height FoxESS Showcase Image */}
+          <div className="lg:col-span-5 lg:order-2 shadow-xl shadow-gray-700/70 hover:shadow-2xl hover:shadow-gray-600/50  order-last flex justify-center items-stretch relative mt-8 lg:mt-0">
             {/* Floating light particles */}
             {[...Array(6)].map((_, i) => (
               <motion.div
@@ -375,44 +381,28 @@ export default function InquirySection() {
               />
             ))}
 
-            <div className="relative max-w-[340px] md:max-w-[480px] w-full min-h-[220px] sm:min-h-[350px] flex items-center justify-center">
+            <div className="relative w-full h-full min-h-[320px] sm:min-h-[420px] lg:min-h-full  overflow-hidden shadow-xl flex items-stretch justify-center">
               {/* Decorative behind glow */}
               <div className="absolute inset-0 bg-linear-to-tr from-[#28A8E4]/10 to-[#1B74BB]/5 " />
               
               <AnimatePresence mode="wait">
                 <motion.div
                   key={selectedTab}
-                  initial={{ opacity: 0, scale: 0.8, y: 15 }}
+                  initial={{ opacity: 0, scale: 0.96, y: 12 }}
                   animate={{ 
                     opacity: 1, 
                     scale: 1, 
                     y: 0,
                   }}
-                  exit={{ opacity: 0, scale: 0.8, y: -15 }}
+                  exit={{ opacity: 0, scale: 0.96, y: -12 }}
                   transition={{ duration: 0.4, ease: 'easeOut' }}
-                  className="w-full flex justify-center relative z-10"
+                  className="w-full h-full flex items-stretch justify-center relative z-10"
                 >
-                  <motion.img
-                    animate={{
-                      y: [0, -10, 0],
-                      rotateY: [0, 5, 0, -5, 0],
-                    }}
-                    transition={{
-                      y: {
-                        duration: 6,
-                        repeat: Infinity,
-                        ease: 'easeInOut',
-                      },
-                      rotateY: {
-                        duration: 12,
-                        repeat: Infinity,
-                        ease: 'easeInOut',
-                      }
-                    }}
+                  <img
                     src={tabImageMap[selectedTab]}
-                    alt="Premium Solar System component"
+                    alt="Genuine FoxESS battery and hybrid inverter installation"
                     loading="lazy"
-                    className="w-full h-auto max-h-[420px] object-contain relative z-10 "
+                    className="w-full h-full object-cover object-center  relative z-10"
                   />
                 </motion.div>
               </AnimatePresence>
@@ -434,7 +424,7 @@ export default function InquirySection() {
           <div className="absolute inset-0 bg-linear-to-tr from-[#28A8E4]/5 to-[#1B74BB]/5 opacity-60 z-0 pointer-events-none" />
           
           <h4 className="text-2xl font-extrabold text-gray-900 tracking-wider mb-6 relative z-10">
-            Compatible with Premium Battery Systems & Inverters
+            Explore Our FoxESS Battery &amp; Inverter Solutions
           </h4>
           
           <motion.div
@@ -446,26 +436,25 @@ export default function InquirySection() {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="w-full max-w-7xl grid grid-cols-3 gap-2 sm:gap-4 md:flex md:justify-between items-center relative z-10"
+            className="w-full max-w-7xl grid grid-cols-3 gap-4 sm:gap-6 md:flex md:justify-around items-end relative z-10"
           >
-             <img 
-              src={allBatteryNew} 
-              alt="Premium Compatible Batteries" 
-              loading="lazy"
-              className="w-full h-auto max-h-[85px] sm:max-h-[140px] md:max-h-[200px] object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.08)] group-hover:scale-[1.02] transition-transform duration-500"
-            />
-            <img 
-              src={batteryNew} 
-              alt="Premium Compatible Batteries" 
-              loading="lazy"
-              className="w-full h-auto max-h-[85px] sm:max-h-[140px] md:max-h-[200px] object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.08)] group-hover:scale-[1.02] transition-transform duration-500"
-            />
-            <img 
-              src={smartCubeAllInOne} 
-              alt="Premium Compatible Batteries" 
-              loading="lazy"
-              className="w-full h-auto max-h-[85px] sm:max-h-[140px] md:max-h-[200px] object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.08)] group-hover:scale-[1.02] transition-transform duration-500"
-            />
+            {[
+              { img: foxessIsolatedBattery, label: 'FoxESS Residential Battery Systems' },
+              { img: foxessIsolatedInverter, label: 'FoxESS Hybrid Inverters' },
+              { img: foxessIsolatedModular, label: 'FoxESS Modular Battery Storage' },
+            ].map((item) => (
+              <div key={item.label} className="flex flex-col items-center gap-3">
+                <img
+                  src={item.img}
+                  alt={item.label}
+                  loading="lazy"
+                  className="w-full h-auto max-h-[100px] sm:max-h-[150px] md:max-h-[200px] object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.12)] group-hover:scale-[1.02] transition-transform duration-500"
+                />
+                <span className="text-[11px] sm:text-xs font-bold text-[#0a1f44] text-center">
+                  {item.label}
+                </span>
+              </div>
+            ))}
           </motion.div>
           
           {/* 3D Pedestal Shadow Effect */}

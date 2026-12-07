@@ -1,8 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
-import { Award, FileText, Sun, Zap, Battery, Car } from 'lucide-react';
+import { Award, Battery, Zap, Layers, Cpu } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import CardSwap, { Card } from './CardSwap';
 import { useQuoteModal } from '../../components/QuoteModal';
+import showcaseBatteries from '../../assets/FoxESS/showcase-batteries.webp';
+import showcaseInverters from '../../assets/FoxESS/showcase-inverters.webp';
+import showcaseModular from '../../assets/FoxESS/showcase-modular.webp';
+import showcaseComplete from '../../assets/FoxESS/showcase-complete.webp';
 
 interface ProductTab {
   id: string;
@@ -13,8 +17,9 @@ interface ProductTab {
   image: string;
   accent: string;
   specs: { label: string; value: string }[];
-  features: string[];
-  brands?: { name: string; slug: string }[];
+  primaryButtonLabel: string;
+  primaryButtonHref: string;
+  secondaryButtonLabel: string;
 }
 
 export default function Products() {
@@ -26,115 +31,80 @@ export default function Products() {
 
   const tabs: ProductTab[] = [
     {
-      id: 'panels',
-      label: 'Solar Panels',
-      icon: Sun,
+      id: 'foxess-batteries',
+      label: 'FoxESS Batteries',
+      icon: Battery,
       accent: '#f5a623',
-      title: 'High-Efficiency N-Type TOPCon Solar Panels for Maximum Energy Output ',
-      subtitle: 'Generate more power with advanced N-Type TOPCon solar panels engineered for maximum efficiency and long-term savings. ',
-      image: '/images/solar/commercial-solar-roof.webp',
+      title: 'Intelligent Battery Storage for Modern Homes',
+      subtitle:
+        'Store the energy your home generates and take greater control of your household electricity. FoxESS battery systems offer flexible storage solutions designed to work with modern residential energy systems.',
+      image: showcaseBatteries,
       specs: [
-        { label: 'Cell Technology', value: 'N-Type TOPCon' },
-        { label: 'Max Power Output', value: '440W – 475W' },
-        { label: 'Module Efficiency', value: 'Up to 22.8%' },
-        { label: 'Product Warranty', value: '25 Years (Product + Power)' },
+        { label: 'Product Type', value: 'Residential Energy Storage' },
+        { label: 'Battery Capacity', value: 'Multiple Capacity Options' },
+        { label: 'System Design', value: 'Modular Battery Configuration' },
+        { label: 'Application', value: 'Home Energy Storage' },
       ],
-      features: [
-        'Superior performance in overcast & low-light conditions',
-        'Bifacial design captures reflected ground light',
-        'Anti-PID technology for long-term cell stability',
-        'Wind & snow load rated: 2400 Pa / 5400 Pa',
-        'Temperature coefficient: –0.30%/°C (best-in-class)',
-        'All-black & silver frame options available',
-      ],
-      brands: [
-        { name: 'Jinko Solar', slug: 'jinko-solar-panels' },
-        { name: 'JA Solar', slug: 'ja-solar-panels' },
-        { name: 'AIKO Solar', slug: 'aiko-solar-panels' },
-        { name: 'Trina Solar', slug: 'trina-solar-panels' },
-        { name: 'LONGi Solar', slug: 'longi-solar-panels' },
-      ],
+      primaryButtonLabel: 'Explore Battery Solutions',
+      primaryButtonHref: '/product/foxess-battery',
+      secondaryButtonLabel: 'Request Pricing',
     },
     {
-      id: 'inverters',
+      id: 'hybrid-inverters',
       label: 'Hybrid Inverters',
       icon: Zap,
       accent: '#38bdf8',
-      title: 'Smart Hybrid Solar Inverters for Performance & Energy Savings ',
-      subtitle: 'Intelligent hybrid solar inverters designed to optimize solar generation, battery storage and grid usage for maximum efficiency and long-term energy savings.',
-      image: '/images/solar/solar-commercial-farm.webp',
+      title: 'Smart Hybrid Inverters for Seamless Energy Management',
+      subtitle:
+        'FoxESS hybrid inverters intelligently manage the flow of energy between your solar panels, battery storage and household consumption, helping create an efficient and integrated home energy system.',
+      image: showcaseInverters,
       specs: [
-        { label: 'Inverter Type', value: 'Hybrid (Solar + Battery + Grid)' },
-        { label: 'Max Efficiency', value: 'Up to 98.6%' },
-        { label: 'Phase Options', value: 'Single & Three Phase' },
-        { label: 'Warranty', value: '10 Years (Extendable to 15)' },
+        { label: 'Product Type', value: 'FoxESS Hybrid Inverters' },
+        { label: 'Energy Management', value: 'Solar + Battery + Grid' },
+        { label: 'Application', value: 'Residential Energy Systems' },
+        { label: 'Integration', value: 'Compatible Battery Configurations' },
       ],
-      features: [
-        'Dual MPPT tracking — maximises every hour of sunshine',
-        'Zero-export & feed-in tariff configuration',
-        'Built-in arc fault (AFCI) protection standard',
-        'Wi-Fi & 4G live monitoring via mobile app',
-        'Fanless silent cooling — no moving parts to fail',
-        'IP65 rated — suitable for outdoor wall installation',
-      ],
-      brands: [
-        { name: 'GoodWe', slug: 'goodwe-inverters' },
-        { name: 'Sungrow', slug: 'sungrow-inverters' },
-        { name: 'Growatt', slug: 'growatt-inverters' },
-        { name: 'Solis', slug: 'solis-inverters' },
-      ],
+      primaryButtonLabel: 'Explore Inverters',
+      primaryButtonHref: '/product/foxess-battery',
+      secondaryButtonLabel: 'Request Pricing',
     },
     {
-      id: 'batteries',
-      label: 'Solar Batteries',
-      icon: Battery,
+      id: 'modular-storage',
+      label: 'Modular Storage',
+      icon: Layers,
       accent: '#4ade80',
-      title: 'Smart Home Battery Storage for Reliable Day & Night Power ',
-      subtitle: 'LFP home battery systems store excess solar energy, reduce grid dependence and provide reliable backup power for homes across Australia. ',
-      image: '/images/solar/solar-sunset-array.webp',
+      title: 'Flexible Storage. Designed Around Your Energy Needs.',
+      subtitle:
+        "FoxESS modular battery configurations provide flexibility when designing residential energy storage systems. Choose a suitable configuration based on your household's energy consumption, existing solar setup and storage requirements.",
+      image: showcaseModular,
       specs: [
-        { label: 'Battery Chemistry', value: 'LiFePO4 — Cobalt Free' },
-        { label: 'Usable Capacity', value: '5 kWh – 30 kWh (Stackable)' },
-        { label: 'Cycle Life', value: '6,000+ Cycles @ 90% DoD' },
-        { label: 'Blackout Switchover', value: '< 20ms Automatic' },
+        { label: 'Technology', value: 'Modular Battery Storage' },
+        { label: 'Configuration', value: 'Expandable Options' },
+        { label: 'Application', value: 'Residential Energy Storage' },
+        { label: 'System Design', value: 'Customised Capacity Planning' },
       ],
-      features: [
-        'Whole-home blackout protection (EPS mode)',
-        'Modular — add extra battery modules anytime',
-        'Time-of-Use scheduling: charge off-peak, sell at peak',
-        'Integrated BMS with thermal runaway prevention',
-        'Compatible with all major hybrid inverter brands',
-        '10-Year product warranty — Australian backed',
-      ],
-      brands: [
-        { name: 'FoxESS', slug: 'foxess-battery' },
-        { name: 'Growatt', slug: 'growatt-battery-systems' },
-        { name: 'Anker Solix', slug: 'anker-solix-battery-systems' },
-        { name: 'Alpha ESS', slug: 'alpha-ess-battery-systems' },
-      ],
+      primaryButtonLabel: 'Explore Configurations',
+      primaryButtonHref: '/product/foxess-battery',
+      secondaryButtonLabel: 'Get Expert Advice',
     },
     {
-      id: 'chargers',
-      label: 'EV Chargers',
-      icon: Car,
-      accent: '#a78bfa',
-      title: 'Smart Solar-Powered EV Charging Built for Efficiency & Long-Term Savings ',
-      subtitle: 'Smart solar-integrated EV charging stations help homes and businesses charge electric vehicles efficiently using clean energy while reducing electricity costs. ',
-      image: '/images/solar/battery-storage-unit.webp',
+      id: 'complete-systems',
+      label: 'Complete Systems',
+      icon: Cpu,
+      accent: '#f5a623',
+      title: 'An Integrated Energy Solution for Your Home',
+      subtitle:
+        'A well-designed home energy system brings together solar generation, FoxESS hybrid inverter technology and battery storage. Our team focuses on understanding your existing electrical setup and designing the right FoxESS installation for your home.',
+      image: showcaseComplete,
       specs: [
-        { label: 'Charging Power', value: '7.4 kW – 22 kW AC' },
-        { label: 'Connector Type', value: 'Type 2 Tethered (Universal)' },
-        { label: 'Solar Charging Modes', value: 'Eco / Eco+ / Fast / Scheduled' },
-        { label: 'Warranty', value: '3 Years Replacement Guarantee' },
+        { label: 'System Components', value: 'Solar + Inverter + Battery' },
+        { label: 'Installation', value: 'Integrated System Setup' },
+        { label: 'Configuration', value: 'Based on Home Requirements' },
+        { label: 'Support', value: 'Installation and Commissioning' },
       ],
-      features: [
-        'Solar surplus matching — charge with free energy first',
-        'Dynamic load balancing protects home circuit breakers',
-        'RFID card & mobile app access & usage tracking',
-        'Off-peak scheduling for cheapest grid electricity rates',
-        'Compatible with all major EV brands & models',
-        'Weatherproof IP54 — outdoor wall-mount installation',
-      ],
+      primaryButtonLabel: 'Explore Our Installations',
+      primaryButtonHref: '/projects',
+      secondaryButtonLabel: 'Get a FoxESS Quote',
     },
   ];
 
@@ -168,7 +138,7 @@ export default function Products() {
   return (
     <section
       id="products"
-      aria-label="Solar Products Catalog"
+      aria-label="FoxESS Product and Technology Showcase"
       className="relative py-10 overflow-hidden bg-white"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -198,15 +168,17 @@ export default function Products() {
         <div className="text-center max-w-3xl mx-auto mb-10">
           <div className="inline-flex items-center gap-3 mb-4">
             <span className="h-px w-8 bg-[#f5a623]" />
-            <span className="text-black text-xs font-bold tracking-[0.2em] uppercase">Premium Hardware</span>
+            <span className="text-black text-xs font-bold tracking-[0.2em] uppercase">FOXESS TECHNOLOGY</span>
             <span className="h-px w-8 bg-[#f5a623]" />
           </div>
           <h2 className="text-3xl md:text-5xl font-extrabold text-[#0a1f44] leading-tight mb-4">
-            Engineered For{' '}
-            <span style={{ color: '#f5a623' }}>Performance</span>{' '}
-            &amp;   Built to Last 
+            Advanced Energy Storage.{' '}
+            <span style={{ color: '#f5a623' }}>Engineered</span>{' '}
+            for Your Home.
           </h2>
-
+          <p className="text-gray-700 text-sm md:text-base leading-relaxed">
+            Discover the FoxESS battery technology, intelligent hybrid inverters and energy storage solutions we specialise in installing across Sydney and NSW.
+          </p>
         </div>
 
         {/* Tab Pills */}
@@ -215,7 +187,7 @@ export default function Products() {
             <button
               key={tab.id}
               onClick={() => goTo(i)}
-              className={`relative flex items-center font-serif gap-2 px-10 py-2 text-sm font-bold rounded-full transition-all duration-300 overflow-hidden ${activeIndex === i
+              className={`relative flex items-center font-serif gap-2 px-8 sm:px-10 py-2 text-sm font-bold rounded-full transition-all duration-300 overflow-hidden cursor-pointer ${activeIndex === i
                 ? 'text-white shadow-xl'
                 : 'bg-gray-100 text-gray-900 hover:bg-gray-200 border border-gray-400'
                 }`}
@@ -238,13 +210,13 @@ export default function Products() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-6 items-center">
 
           {/* LEFT – CardSwap */}
-          <div className="lg:col-span-5 relative flex items-center justify-center min-h-[440px]">
+          <div className="lg:col-span-5 relative flex items-center justify-center min-h-[380px] sm:min-h-[420px]">
             <CardSwap
               activeIndex={activeIndex}
-              width={320}
-              height={320}
-              cardDistance={28}
-              verticalDistance={28}
+              width={360}
+              height={270}
+              cardDistance={24}
+              verticalDistance={24}
               skewAmount={3}
               easing="elastic"
               onCardClick={(idx) => goTo(idx)}
@@ -264,22 +236,22 @@ export default function Products() {
                     style={{ background: tab.accent, color: '#0a1f44' }}
                   >
                     <Award className="h-3 w-3" />
-                    <span>Tier-1</span>
+                    <span>FoxESS</span>
                   </div>
 
                   {/* Bottom label overlay */}
                   <div style={{
                     position: 'absolute', inset: 0,
-                    background: 'linear-gradient(to top, rgba(10,31,68,0.96) 35%, transparent)',
+                    background: 'linear-gradient(to top, rgba(10,31,68,0.94) 30%, transparent)',
                     borderRadius: 'inherit',
-                    display: 'flex', alignItems: 'flex-end', padding: '20px',
+                    display: 'flex', alignItems: 'flex-end', padding: '18px',
                   }}>
                     <div>
-                      <div className="flex items-center gap-1.5 mb-1.5" style={{ color: tab.accent, fontSize: 10, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+                      <div className="flex items-center gap-1.5 mb-1" style={{ color: tab.accent, fontSize: 10, fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
                         <tab.icon className="w-3.5 h-3.5 shrink-0" />
                         <span>{tab.label}</span>
                       </div>
-                      <p style={{ color: '#fff', fontSize: 13, fontWeight: 700, lineHeight: 1.45, maxWidth: 250 }}>
+                      <p style={{ color: '#fff', fontSize: 13, fontWeight: 700, lineHeight: 1.4, maxWidth: 270 }}>
                         {tab.title}
                       </p>
                     </div>
@@ -320,8 +292,7 @@ export default function Products() {
             </div>
 
             {/* Specs table */}
-            <div className="rounded-2xl overflow-hidden mb-6"
-            >
+            <div className="rounded-2xl overflow-hidden mb-6">
               {currentTab.specs.map((spec, i) => (
                 <div
                   key={i}
@@ -339,41 +310,21 @@ export default function Products() {
               ))}
             </div>
 
-            {/* Featured Brands Links */}
-            {currentTab.brands && (
-              <div className="mb-6">
-                <span className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2.5">
-                  Explore Featured Brands:
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {currentTab.brands.map((brand) => (
-                    <Link
-                      key={brand.slug}
-                      to={`/product/${brand.slug}`}
-                      className="px-4 py-1.5 bg-gray-50 border border-gray-400 hover:border-[#f5a623] hover:text-[#f5a623] text-xs font-bold text-gray-900 rounded-full transition duration-300"
-                    >
-                      {brand.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row gap-3">
-              <button
-                onClick={() => openQuoteModal(`Product Pricing: ${currentTab.label}`)}
-                className="inline-flex items-center justify-center px-10 py-2 text-sm font-extrabold rounded-full text-[#0a1f44] transition-all duration-200 shadow-xl hover:-translate-y-0.5 cursor-pointer border-none"
+              <Link
+                to={currentTab.primaryButtonHref}
+                className="inline-flex items-center justify-center px-10 py-2.5 text-sm font-extrabold rounded-full text-[#0a1f44] transition-all duration-200 shadow-xl hover:-translate-y-0.5 cursor-pointer border-none"
                 style={{ background: '#f5a623', boxShadow: '0 8px 24px #f5a62355' }}
               >
-                Request Pricing →
-              </button>
+                {currentTab.primaryButtonLabel} →
+              </Link>
               <button
-                onClick={() => openQuoteModal(`Product Brochure: ${currentTab.label}`)}
-                className="inline-flex items-center justify-center gap-2 px-10 py-2 text-sm font-bold rounded-full text-gray-900 bg-gray-100 hover:bg-gray-200 border border-gray-400 transition-all duration-200 cursor-pointer"
+                type="button"
+                onClick={() => openQuoteModal(`${currentTab.label} - ${currentTab.secondaryButtonLabel}`)}
+                className="inline-flex items-center justify-center gap-2 px-10 py-2.5 text-sm font-bold rounded-full text-gray-900 bg-gray-100 hover:bg-gray-200 border border-gray-400 transition-all duration-200 cursor-pointer"
               >
-                <FileText className="h-4 w-4 text-gray-400" />
-                Download Brochure
+                {currentTab.secondaryButtonLabel}
               </button>
             </div>
           </div>

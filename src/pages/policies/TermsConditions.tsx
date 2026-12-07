@@ -7,6 +7,8 @@ export default function TermsConditions() {
       <Helmet>
         <title>Terms &amp; Conditions | SolEarth Energy</title>
         <meta name="description" content="Read the Terms and Conditions of SolEarth Energy regarding premium solar installations, equipment warranties, payment terms, and workmanship guarantees." />
+        <link rel="canonical" href="https://solearthenergy.com.au/terms-conditions" />
+        <meta property="og:url" content="https://solearthenergy.com.au/terms-conditions" />
       </Helmet>
       {/* Policy Hero */}
       <div className="bg-linear-to-br from-[#1B74BB] to-[#1B74BB] text-white pt-36 pb-24 px-4 text-center">

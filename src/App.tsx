@@ -23,6 +23,9 @@ const ComplaintsPolicy = lazy(() => import('./pages/policies/ComplaintsPolicy'))
 const ResidentialMain = lazy(() => import('./pages/residential/ResidentialMain'))
 const CommercialMain = lazy(() => import('./pages/commercial/CommercialMain'))
 const ServiceMain = lazy(() => import('./pages/services/ServiceMain'))
+const SuburbMain = lazy(() => import('./pages/suburbs/SuburbMain'))
+const BatteryRebateGuide = lazy(() => import('./pages/guides/BatteryRebateGuide'))
+const SolarCostsGuide = lazy(() => import('./pages/guides/SolarCostsGuide'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -65,6 +68,9 @@ function AppContent() {
             <Route path="/residential/:slug" element={<ResidentialMain />} />
             <Route path="/commercial/:slug" element={<CommercialMain />} />
             <Route path="/services/:slug" element={<ServiceMain />} />
+            <Route path="/locations/:slug" element={<SuburbMain />} />
+            <Route path="/nsw-battery-rebate" element={<BatteryRebateGuide />} />
+            <Route path="/solar-system-costs" element={<SolarCostsGuide />} />
           </Routes>
         </Suspense>
       </main>

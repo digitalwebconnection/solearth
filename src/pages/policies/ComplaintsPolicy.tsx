@@ -7,6 +7,8 @@ export default function ComplaintsPolicy() {
       <Helmet>
         <title>Complaints Policy | SolEarth Energy</title>
         <meta name="description" content="View SolEarth Energy's Complaints Handling Policy, including lodgement procedures, response times, and external escalation paths under the CEC Code of Conduct." />
+        <link rel="canonical" href="https://solearthenergy.com.au/complaints-policy" />
+        <meta property="og:url" content="https://solearthenergy.com.au/complaints-policy" />
       </Helmet>
       {/* Policy Hero */}
       <div className="bg-linear-to-br from-[#1B74BB] to-[#1B74BB] text-white pt-36 pb-24 px-4 text-center">

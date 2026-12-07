@@ -3,27 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <script>
-      (function() {
-        var isExtensionError = function(msg) {
-          return typeof msg === 'string' &&
-            (msg.indexOf('A listener indicated an asynchronous response') !== -1 ||
-             msg.indexOf('message channel closed before a response was received') !== -1);
+      (function () {
+        var isExtensionError = function (msg) {
+          return (
+            typeof msg === "string" &&
+            (msg.indexOf("A listener indicated an asynchronous response") !==
+              -1 ||
+              msg.indexOf(
+                "message channel closed before a response was received",
+              ) !== -1)
+          );
         };
-        window.addEventListener('unhandledrejection', function(event) {
-          if (event.reason) {
-            var msg = event.reason.message || String(event.reason);
-            if (isExtensionError(msg)) {
+        window.addEventListener(
+          "unhandledrejection",
+          function (event) {
+            if (event.reason) {
+              var msg = event.reason.message || String(event.reason);
+              if (isExtensionError(msg)) {
+                event.preventDefault();
+                event.stopPropagation();
+              }
+            }
+          },
+          true,
+        );
+        window.addEventListener(
+          "error",
+          function (event) {
+            if (isExtensionError(event.message)) {
               event.preventDefault();
               event.stopPropagation();
             }
-          }
-        }, true);
-        window.addEventListener('error', function(event) {
-          if (isExtensionError(event.message)) {
-            event.preventDefault();
-            event.stopPropagation();
-          }
-        }, true);
+          },
+          true,
+        );
       })();
     </script>
     <link rel="icon" type="image/png" sizes="32x32" href="/logo_cropped.png" />
@@ -31,80 +44,677 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
+
     <!-- Preconnect to Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Load Google Fonts Asynchronously -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" media="print" onload="this.media='all'" />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
     <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" />
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap"
+      />
     </noscript>
 
     <!-- SEO Meta Tags -->
-    <title>SolEarth Energy | Premium Solar Panel &amp; Hybrid Battery Systems Australia</title>
-    <meta name="description" content="SolEarth Energy delivers CEC-approved premium solar panel installations, hybrid battery storage systems, and smart home energy solutions across Australia. Get your free solar quote today." />
-    <meta name="keywords" content="solar panels Australia, commercial solar, residential solar installation, hybrid battery storage, CEC approved retailer, clean energy solutions" />
+    <title>
+      SolEarth Energy | Best Solar Installer in The Hills District Sydney &amp;
+      Norwest NSW
+    </title>
+    <meta
+      name="description"
+      content="SolEarth Energy is the premier Clean Energy Council Approved Solar Retailer in Norwest NSW &amp; The Hills District Sydney. Premium solar panels, hybrid battery storage &amp; EV charger installations. Call 0435 359 431 for a free quote."
+    />
+    <meta
+      name="keywords"
+      content="best solar installer in the hills district sydney, solar battery installation norwest nsw, solar installers hills district, solar panels castle hill, solar installer baulkham hills, solar installer kellyville, solar installer rouse hill, NSW battery rebate, solar system costs Sydney"
+    />
     <meta name="author" content="SolEarth Energy" />
-    <link rel="canonical" href="https://www.solearth.com.au/" />
+    <link rel="canonical" href="https://solearthenergy.com.au/" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.solearth.com.au/" />
-    <meta property="og:title" content="SolEarth Energy | Premium Solar Panel &amp; Hybrid Battery Systems Australia" />
-    <meta property="og:description" content="Unlock solar independence and reduce electricity costs with Australia's trusted partner in premium renewable energy installations." />
-    <meta property="og:image" content="https://www.solearth.com.au/logo.png" />
+    <meta property="og:url" content="https://solearthenergy.com.au/" />
+    <meta
+      property="og:title"
+      content="SolEarth Energy | Best Solar Installer in The Hills District Sydney &amp; Norwest NSW"
+    />
+    <meta
+      property="og:description"
+      content="5.0-star rated Clean Energy Council Approved Solar Retailer headquartered at Suite 20, 1 Maitland Place, Norwest NSW. Specialising in residential &amp; commercial solar, hybrid batteries &amp; NSW battery rebates."
+    />
+    <meta
+      property="og:image"
+      content="https://solearthenergy.com.au/logo.png"
+    />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://www.solearth.com.au/" />
-    <meta property="twitter:title" content="SolEarth Energy | Premium Solar Panel &amp; Hybrid Battery Systems Australia" />
-    <meta property="twitter:description" content="Unlock solar independence and reduce electricity costs with Australia's trusted partner in premium renewable energy installations." />
-    <meta property="twitter:image" content="https://www.solearth.com.au/logo.png" />
+    <meta property="twitter:url" content="https://solearthenergy.com.au/" />
+    <meta
+      property="twitter:title"
+      content="SolEarth Energy | Best Solar Installer in The Hills District Sydney &amp; Norwest NSW"
+    />
+    <meta
+      property="twitter:description"
+      content="5.0-star rated Clean Energy Council Approved Solar Retailer headquartered at Suite 20, 1 Maitland Place, Norwest NSW. Specialising in residential &amp; commercial solar, hybrid batteries &amp; NSW battery rebates."
+    />
+    <meta
+      property="twitter:image"
+      content="https://solearthenergy.com.au/logo.png"
+    />
 
     <!-- Structured Schema Markup (JSON-LD) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "SolEarth Energy",
-        "image": "https://www.solearth.com.au/logo.png",
-        "@id": "https://www.solearth.com.au/#organization",
-        "url": "https://www.solearth.com.au/",
-        "telephone": "1300 672 194",
-        "priceRange": "$$",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Suite 20, 1 Maitland Place",
-          "addressLocality": "Norwest",
-          "addressRegion": "NSW",
-          "postalCode": "2153",
-          "addressCountry": "AU"
-        },
-        "email": "info@solearth.com.au",
-        "description": "Premium CEC-approved solar panel installations, hybrid battery storage systems, and smart home energy solutions across Australia.",
-        "openingHoursSpecification": {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday"
-          ],
-          "opens": "09:00",
-          "closes": "17:00"
-        },
-        "sameAs": [
-          "https://www.facebook.com/solearthenergy",
-          "https://www.linkedin.com/company/solearthenergy"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://solearthenergy.com.au/#website",
+            "url": "https://solearthenergy.com.au/",
+            "name": "SolEarth Energy",
+            "description": "Australia's trusted partner in premium solar panel installation, hybrid battery storage systems, and EV chargers in Norwest and The Hills District Sydney.",
+            "publisher": {
+              "@id": "https://solearthenergy.com.au/#organization"
+            },
+            "inLanguage": "en-AU"
+          },
+          {
+            "@type": [
+              "SolarEnergyCompany",
+              "HomeAndConstructionBusiness",
+              "LocalBusiness"
+            ],
+            "@id": "https://solearthenergy.com.au/#organization",
+            "name": "SolEarth Energy",
+            "legalName": "SOLEARTH ENERGY PTY LTD",
+            "alternateName": "SolEarth Energy Australia",
+            "taxID": "ABN 39 579 724 604",
+            "url": "https://solearthenergy.com.au/",
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://solearthenergy.com.au/#logo",
+              "url": "https://solearthenergy.com.au/logo.png",
+              "caption": "SolEarth Energy Logo"
+            },
+            "image": "https://solearthenergy.com.au/logo.png",
+            "telephone": "+61 435 359 431",
+            "email": "info@solearthenergy.com.au",
+            "priceRange": "$$",
+            "currenciesAccepted": "AUD",
+            "paymentAccepted": "Cash, Credit Card, Direct Debit, Green Financing Plans",
+            "description": "Clean Energy Council (CEC) Approved Solar Retailer and top-rated solar installer in Norwest and The Hills District Sydney. Delivering premium Tier-1 solar panel installations, hybrid battery storage systems, and EV chargers across NSW.",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Suite 20, 1 Maitland Place",
+              "addressLocality": "Norwest",
+              "addressRegion": "NSW",
+              "postalCode": "2153",
+              "addressCountry": "AU"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": -33.7314,
+              "longitude": 150.9632
+            },
+            "hasMap": "https://maps.google.com/?q=Suite+20+1+Maitland+Place+Norwest+NSW+2153",
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday"
+                ],
+                "opens": "08:00",
+                "closes": "18:00"
+              }
+            ],
+            "areaServed": [
+              { "@type": "Place", "name": "Norwest NSW 2153" },
+              { "@type": "Place", "name": "Castle Hill NSW 2154" },
+              { "@type": "Place", "name": "Baulkham Hills NSW 2153" },
+              { "@type": "Place", "name": "Kellyville NSW 2155" },
+              { "@type": "Place", "name": "Rouse Hill NSW 2155" },
+              { "@type": "Place", "name": "Bella Vista NSW 2153" },
+              { "@type": "Place", "name": "The Hills District, Sydney NSW" },
+              { "@type": "Place", "name": "Greater Sydney, New South Wales" }
+            ],
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "5.0",
+              "reviewCount": "35",
+              "bestRating": "5",
+              "worstRating": "1"
+            },
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Solar & Energy Storage Services",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Residential Solar Panel Systems (6.6kW, 10.3kW, 13.2kW, 20kW)",
+                    "url": "https://solearthenergy.com.au/residential/6-6kw"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Commercial Solar Power Systems (30kW, 50kW, 100kW)",
+                    "url": "https://solearthenergy.com.au/commercial/30kw"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Home Battery Storage & NSW PDRS Battery Rebate Installation",
+                    "url": "https://solearthenergy.com.au/nsw-battery-rebate"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Solar Electric Vehicle (EV) Charger Installation",
+                    "url": "https://solearthenergy.com.au/residential/ev-charger"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Solar Panel Cleaning & Maintenance Services",
+                    "url": "https://solearthenergy.com.au/services/installation"
+                  }
+                }
+              ]
+            },
+            "memberOf": [
+              {
+                "@type": "Organization",
+                "name": "Clean Energy Council Approved Solar Retailer"
+              },
+              {
+                "@type": "Organization",
+                "name": "Smart Energy Council"
+              }
+            ],
+            "knowsAbout": [
+              "Rooftop Solar PV Systems",
+              "Lithium Battery Storage",
+              "NSW Peak Demand Reduction Scheme (PDRS)",
+              "Small-scale Technology Certificates (STCs)",
+              "Tesla Powerwall",
+              "Sungrow Hybrid Batteries",
+              "Anker SOLIX Systems"
+            ],
+            "sameAs": [
+              "https://www.facebook.com/solearthenergy",
+              "https://www.linkedin.com/company/solearthenergy"
+            ]
+          }
         ]
       }
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- The content inside #root is pre-rendered for search engines, LLMs, and non-JS crawlers (ChatGPT, Claude, Perplexity, Gemini, Googlebot).
+         When React loads in the browser, client-side hydration smoothly mounts the interactive React application without any layout change. -->
+    <div id="root">
+      <header
+        style="
+          padding: 20px;
+          border-bottom: 1px solid #e2e8f0;
+          max-width: 1200px;
+          margin: 0 auto;
+        "
+      >
+        <nav
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+          "
+        >
+          <div>
+            <h1
+              style="
+                margin: 0;
+                font-size: 24px;
+                color: #1b74bb;
+                font-family: sans-serif;
+              "
+            >
+              SolEarth Energy
+            </h1>
+            <p
+              style="
+                margin: 4px 0 0;
+                font-size: 13px;
+                color: #475569;
+                font-family: sans-serif;
+              "
+            >
+              Clean Energy Council Approved Solar Retailer • Norwest NSW
+            </p>
+          </div>
+          <div
+            style="font-family: sans-serif; font-size: 14px; text-align: right"
+          >
+            <p style="margin: 0; font-weight: bold">
+              Call Us:
+              <a
+                href="tel:0435359431"
+                style="color: #1b74bb; text-decoration: none"
+                >+61 435 359 431</a
+              >
+            </p>
+            <p style="margin: 4px 0 0">
+              Email:
+              <a
+                href="mailto:info@solearthenergy.com.au"
+                style="color: #1b74bb; text-decoration: none"
+                >info@solearthenergy.com.au</a
+              >
+            </p>
+          </div>
+        </nav>
+      </header>
+
+      <main
+        style="
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 40px 20px;
+          font-family: sans-serif;
+          line-height: 1.6;
+          color: #1e293b;
+        "
+      >
+        <section style="margin-bottom: 40px">
+          <h2 style="font-size: 32px; color: #0f172a; margin-bottom: 12px">
+            Best Solar Installer in The Hills District Sydney &amp; Solar
+            Battery Installation Norwest NSW
+          </h2>
+          <p style="font-size: 18px; color: #334155">
+            Rated <strong>5.0 stars from 35+ verified customer reviews</strong>,
+            SolEarth Energy is headquartered at
+            <strong>Suite 20, 1 Maitland Place, Norwest NSW 2153</strong>. We
+            deliver CEC-approved premium solar panel installations, hybrid
+            battery storage systems, and smart EV chargers across Norwest,
+            Castle Hill, Baulkham Hills, Kellyville, Rouse Hill, and throughout
+            The Hills District and Greater Sydney.
+          </p>
+          <div
+            style="
+              background: #f8fafc;
+              border: 1px solid #e2e8f0;
+              border-radius: 12px;
+              padding: 20px;
+              margin-top: 20px;
+            "
+          >
+            <h3 style="margin-top: 0; font-size: 18px; color: #1b74bb">
+              Key Business Information
+            </h3>
+            <ul style="margin: 0; padding-left: 20px; font-size: 14px">
+              <li>
+                <strong>Head Office:</strong> Suite 20/1 Maitland Pl, Norwest
+                NSW 2153, Australia
+              </li>
+              <li>
+                <strong>Direct Phone:</strong>
+                <a href="tel:0435359431">+61 435 359 431</a>
+              </li>
+              <li>
+                <strong>Email:</strong>
+                <a href="mailto:info@solearthenergy.com.au"
+                  >info@solearthenergy.com.au</a
+                >
+              </li>
+              <li>
+                <strong>Trading Hours:</strong> Monday – Friday: 8:00 AM – 6:00
+                PM
+              </li>
+              <li>
+                <strong>Accreditations:</strong> Clean Energy Council (CEC)
+                Approved Solar Retailer, Licensed Electrical Contractors
+              </li>
+              <li>
+                <strong>Customer Rating:</strong> 5.0 out of 5.0 Stars (Google
+                Reviews)
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section style="margin-bottom: 40px">
+          <h2 style="font-size: 26px; color: #0f172a">
+            Local Service Areas in The Hills District Sydney
+          </h2>
+          <p>
+            We provide rapid, turnkey solar and battery installations across all
+            major North West Sydney suburbs:
+          </p>
+          <ul style="padding-left: 20px">
+            <li>
+              <a
+                href="/locations/norwest"
+                style="color: #1b74bb; font-weight: bold"
+                >Solar Battery Installation Norwest NSW 2153</a
+              >
+              — Located at 1 Maitland Place. Serving Norwest Business Park,
+              Bella Vista, and local residences. Claim up to $2,400 in NSW
+              battery rebates.
+            </li>
+            <li>
+              <a
+                href="/locations/castle-hill"
+                style="color: #1b74bb; font-weight: bold"
+                >Solar Panels Castle Hill NSW 2154</a
+              >
+              — Custom solar systems and home batteries designed for
+              multi-storey residential rooftops in Castle Hill.
+            </li>
+            <li>
+              <a
+                href="/locations/baulkham-hills"
+                style="color: #1b74bb; font-weight: bold"
+                >Solar Installer Baulkham Hills NSW 2153</a
+              >
+              — High-efficiency N-Type panel arrays and shade-optimised
+              micro-inverters.
+            </li>
+            <li>
+              <a
+                href="/locations/kellyville"
+                style="color: #1b74bb; font-weight: bold"
+                >Solar Panels &amp; Batteries Kellyville NSW 2155</a
+              >
+              — High-capacity 10kW to 20kW solar packages and EV chargers for
+              modern family residences.
+            </li>
+            <li>
+              <a
+                href="/locations/rouse-hill"
+                style="color: #1b74bb; font-weight: bold"
+                >Solar Energy Systems Rouse Hill NSW 2155</a
+              >
+              — CEC-approved residential solar installations and battery
+              storage.
+            </li>
+            <li>
+              <a
+                href="/locations/hills-district"
+                style="color: #1b74bb; font-weight: bold"
+                >Best Solar Installers Hills District Sydney</a
+              >
+              — Complete coverage of North West Sydney with 5.0-star customer
+              satisfaction.
+            </li>
+          </ul>
+        </section>
+
+        <section style="margin-bottom: 40px">
+          <h2 style="font-size: 26px; color: #0f172a">
+            NSW Battery Rebate 2026 (Peak Demand Reduction Scheme - PDRS)
+          </h2>
+          <p>
+            Eligible New South Wales homeowners can save between
+            <strong>$1,600 and $2,400</strong> upfront on solar battery
+            installation through the NSW Peak Demand Reduction Scheme (PDRS),
+            plus an extra $250 to $400 for Virtual Power Plant (VPP) connection.
+            SolEarth Energy is an accredited provider that applies this discount
+            directly at point of sale on your quote.
+          </p>
+          <p>
+            <a
+              href="/nsw-battery-rebate"
+              style="color: #1b74bb; font-weight: bold"
+              >Read our comprehensive NSW Battery Rebate Guide →</a
+            >
+          </p>
+        </section>
+
+        <section style="margin-bottom: 40px">
+          <h2 style="font-size: 26px; color: #0f172a">
+            Solar System Costs &amp; Payback Periods in Sydney NSW
+          </h2>
+          <p>
+            Typical turnkey installation costs after Federal Small-scale
+            Technology Certificate (STC) rebates:
+          </p>
+          <ul style="padding-left: 20px">
+            <li>
+              <strong>6.6kW Solar System:</strong> $3,500 – $5,500 (Annual
+              savings: $1,200 – $1,800 | Payback: 2.5 – 3.5 years)
+            </li>
+            <li>
+              <strong>10.3kW Solar System:</strong> $5,800 – $8,200 (Annual
+              savings: $2,200 – $3,200 | Payback: 2.8 – 3.8 years)
+            </li>
+            <li>
+              <strong>13.2kW Solar System:</strong> $7,500 – $10,500 (Annual
+              savings: $3,000 – $4,200 | Payback: 3.0 – 4.0 years)
+            </li>
+            <li>
+              <strong>Home Battery Storage Add-On:</strong> $6,500 – $11,500
+              after NSW PDRS Rebate (Save up to $2,400)
+            </li>
+          </ul>
+          <p>
+            <a
+              href="/solar-system-costs"
+              style="color: #1b74bb; font-weight: bold"
+              >Read our detailed 2026 Solar System Cost Guide →</a
+            >
+          </p>
+        </section>
+
+        <section style="margin-bottom: 40px">
+          <h2 style="font-size: 26px; color: #0f172a">
+            Our Products &amp; Hardware Partners
+          </h2>
+          <p>
+            We supply and install only Bloomberg Tier-1 solar panels, smart
+            inverters, and lithium battery storage:
+          </p>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+              gap: 15px;
+              margin-top: 15px;
+            "
+          >
+            <div>
+              <h4 style="color: #1b74bb; margin-bottom: 6px">
+                Tier-1 Solar Panels
+              </h4>
+              <ul style="margin: 0; padding-left: 20px; font-size: 13px">
+                <li>
+                  <a href="/product/jinko-solar-panels"
+                    >Jinko Solar Panels Australia</a
+                  >
+                </li>
+                <li><a href="/product/ja-solar-panels">JA Solar Panels</a></li>
+                <li>
+                  <a href="/product/aiko-solar-panels">AIKO Solar Panels</a>
+                </li>
+                <li>
+                  <a href="/product/canadian-solar-panels"
+                    >Canadian Solar Panels</a
+                  >
+                </li>
+                <li>
+                  <a href="/product/das-solar-panels">DAS Solar Panels</a>
+                </li>
+                <li>
+                  <a href="/product/dmegc-solar-panels">DMEGC Solar Panels</a>
+                </li>
+                <li>
+                  <a href="/product/eging-solar-panels">EGing Solar Panels</a>
+                </li>
+                <li>
+                  <a href="/product/risen-solar-panels">Risen Solar Panels</a>
+                </li>
+                <li>
+                  <a href="/product/trina-solar-panels">Trina Solar Panels</a>
+                </li>
+                <li>
+                  <a href="/product/longi-solar-panels">LONGi Solar Panels</a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 style="color: #1b74bb; margin-bottom: 6px">
+                Solar Inverters
+              </h4>
+              <ul style="margin: 0; padding-left: 20px; font-size: 13px">
+                <li>
+                  <a href="/product/goodwe-inverters">GoodWe Inverters</a>
+                </li>
+                <li>
+                  <a href="/product/sungrow-inverters">Sungrow Inverters</a>
+                </li>
+                <li>
+                  <a href="/product/growatt-inverters">Growatt Inverters</a>
+                </li>
+                <li><a href="/product/solis-inverters">Solis Inverters</a></li>
+                <li><a href="/product/saj-inverters">SAJ Inverters</a></li>
+                <li>
+                  <a href="/product/solix-inverters">Anker SOLIX Inverters</a>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 style="color: #1b74bb; margin-bottom: 6px">
+                Battery Storage Systems
+              </h4>
+              <ul style="margin: 0; padding-left: 20px; font-size: 13px">
+                <li>
+                  <a href="/product/sungrow-battery-systems"
+                    >Sungrow Battery Systems</a
+                  >
+                </li>
+                <li>
+                  <a href="/product/anker-solix-battery-systems"
+                    >Anker SOLIX Battery Systems</a
+                  >
+                </li>
+                <li>
+                  <a href="/product/foxess-battery">FoxESS Battery Systems</a>
+                </li>
+                <li>
+                  <a href="/product/saj-battery-systems">SAJ Battery Systems</a>
+                </li>
+                <li>
+                  <a href="/product/growatt-battery-systems"
+                    >Growatt Battery Systems</a
+                  >
+                </li>
+                <li>
+                  <a href="/product/alpha-ess-battery-systems"
+                    >Alpha ESS Battery Systems</a
+                  >
+                </li>
+                <li>
+                  <a href="/product/neovolt-battery-systems"
+                    >Neovolt Battery Systems</a
+                  >
+                </li>
+                <li>
+                  <a href="/product/sigenergy-battery-systems"
+                    >Sigenergy Battery Systems</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section style="margin-bottom: 40px">
+          <h2 style="font-size: 26px; color: #0f172a">
+            Residential &amp; Commercial Solar Packages
+          </h2>
+          <ul style="padding-left: 20px">
+            <li>
+              <a href="/residential/6-6kw">6.6kW Residential Solar Package</a>
+            </li>
+            <li>
+              <a href="/residential/10-3kw">10.3kW Residential Solar Package</a>
+            </li>
+            <li>
+              <a href="/residential/13-2kw">13.2kW Residential Solar Package</a>
+            </li>
+            <li>
+              <a href="/residential/20kw">20kW Residential Solar Package</a>
+            </li>
+            <li>
+              <a href="/residential/ev-charger"
+                >Smart EV Charger Installation</a
+              >
+            </li>
+            <li><a href="/commercial/30kw">30kW Commercial Solar System</a></li>
+            <li><a href="/commercial/50kw">50kW Commercial Solar System</a></li>
+            <li>
+              <a href="/commercial/100kw">100kW Commercial Solar System</a>
+            </li>
+            <li>
+              <a href="/services/installation"
+                >Professional Solar Installation</a
+              >
+            </li>
+            <li><a href="/services/cleaning">Solar Panel Cleaning</a></li>
+            <li>
+              <a href="/services/maintenance"
+                >Solar System Maintenance &amp; Repairs</a
+              >
+            </li>
+          </ul>
+        </section>
+
+        <section style="border-top: 1px solid #e2e8f0; padding-top: 30px">
+          <h3 style="font-size: 20px; color: #0f172a">
+            Contact SolEarth Energy
+          </h3>
+          <p>
+            Head Office: Suite 20/1 Maitland Pl, Norwest NSW 2153, Australia<br />
+            Phone:
+            <a href="tel:0435359431" style="color: #1b74bb">+61 435 359 431</a
+            ><br />
+            Email:
+            <a href="mailto:info@solearthenergy.com.au" style="color: #1b74bb"
+              >info@solearthenergy.com.au</a
+            ><br />
+            Website:
+            <a href="https://solearthenergy.com.au/" style="color: #1b74bb"
+              >https://solearthenergy.com.au/</a
+            >
+          </p>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
