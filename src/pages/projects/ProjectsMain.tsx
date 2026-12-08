@@ -9,11 +9,11 @@ export default function ProjectsMain() {
   return (
     <>
       <Helmet>
-        <title>Our Projects | Solar Panel System Showcases | SolEarth Energy</title>
-        <meta name="description" content="Explore our project portfolio showing premium residential, commercial, and off-grid solar panel and battery installations across Australia." />
+        <title>FoxESS Projects | Battery &amp; Hybrid Installation Showcases | Solearth Energy</title>
+        <meta name="description" content="Explore Solearth Energy's completed FoxESS battery and hybrid inverter installations across Sydney and New South Wales—built with hands-on experience and compliant workmanship." />
         <link rel="canonical" href="https://solearthenergy.com.au/projects" />
-        <meta property="og:title" content="Our Projects | Solar Panel System Showcases | SolEarth Energy" />
-        <meta property="og:description" content="Explore our project portfolio showing premium residential, commercial, and off-grid solar panel and battery installations across Australia." />
+        <meta property="og:title" content="FoxESS Projects | Battery & Hybrid Installation Showcases | Solearth Energy" />
+        <meta property="og:description" content="Explore Solearth Energy's completed FoxESS battery and hybrid inverter installations across Sydney and New South Wales—built with hands-on experience and compliant workmanship." />
         <meta property="og:url" content="https://solearthenergy.com.au/projects" />
       </Helmet>
       <ProjectsHero />

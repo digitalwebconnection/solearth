@@ -3,8 +3,8 @@ import CountUp from '../../components/CountUp'
 
 export default function AboutStats() {
   const stats = [
-    { value: 12, suffix: 'K+', label: 'Happy Homeowners' },
-    { value: 15, suffix: 'MW+', label: 'Total Capacity Installed' },
+    { value: 100, suffix: '%', label: 'FoxESS Battery Focus' },
+    { value: 15, suffix: 'MW+', label: 'Solar & Storage Installed' },
     { value: 10, suffix: '+', label: 'Years of Experience' },
     { value: 98, suffix: '%', label: 'Customer Satisfaction' },
   ]

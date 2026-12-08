@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
-import bgImage from '../../assets/HeroImages/solar-roof-street.webp'
+import bgImage from '../../assets/FoxESS/phase-03-installation.webp'
 import { useQuoteModal } from '../../components/QuoteModal'
 
 export default function ProjectsHero() {
@@ -18,7 +18,7 @@ export default function ProjectsHero() {
       <div className="absolute inset-0 z-0 overflow-hidden">
         <motion.img
           src={bgImage}
-          alt="Premium Solar Installations Australia"
+          alt="FoxESS Battery & Hybrid Inverter Installation Sydney NSW"
           initial={{ scale: 1.1, opacity: 0 }}
           animate={{ scale: 1.02, opacity: 0.85 }}
           transition={{ duration: 1.8, ease: 'easeOut' }}
@@ -43,7 +43,7 @@ export default function ProjectsHero() {
             className="inline-flex items-center gap-2 bg-[#FCC200]/20 border border-[#FCC200]/45 text-black text-[10px] sm:text-xs font-bold tracking-widest uppercase px-4 py-2 rounded-full mb-6 w-fit"
           >
             <span className="w-2 h-2 bg-[#FCC200] rounded-full animate-pulse" />
-            Project Showcase
+            FoxESS Project Showcase
           </motion.div>
 
           <motion.h1
@@ -52,9 +52,9 @@ export default function ProjectsHero() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 tracking-tight text-white"
           >
-            Our Solar & Battery{' '}
+            Our FoxESS Battery{' '}
             <span className="text-[#FCC200] relative inline-block">
-              Installation Portfolio Australia
+              Installation Portfolio NSW
               <span className="absolute bottom-1 left-0 w-full h-[4px] bg-[#FCC200] rounded-full opacity-60" />
             </span>
           </motion.h1>
@@ -65,7 +65,7 @@ export default function ProjectsHero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-sm sm:text-base md:text-lg text-slate-150 mb-8 leading-relaxed max-w-4xl font-medium"
           >
-            Explore our Solar Installation Portfolio Australia, featuring residential, commercial, and battery storage projects delivered across Australia for smarter, sustainable energy solutions.   </motion.p>
+            Explore our completed FoxESS battery and hybrid inverter installations across Sydney and New South Wales—demonstrating real-world sizing, neat cable management, and hands-on expertise.   </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}

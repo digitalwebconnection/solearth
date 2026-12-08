@@ -357,78 +357,78 @@ export default function ProjectsProcess() {
   const steps = [
     {
       id: '01',
-      title: 'Free Energy Audit',
-      tag: 'Initial Evaluation',
-      desc: 'We analyze your quarterly electricity bills and use advanced satellite mapping to inspect your roof geometry, orientation, and shading parameters.',
+      title: 'FoxESS Energy Assessment',
+      tag: 'Initial Consultation',
+      desc: 'We review your household electricity bills, existing solar setup, and daily usage patterns to size the right FoxESS battery solution.',
       icon: PhoneCall,
       color: 'text-[#FCC200]',
       bgColor: 'bg-[#FCC200]',
       deliverables: [
-        'Quarterly consumption pattern analysis',
-        'Satellite roof shading & pitch report',
-        'Preliminary system capacity estimate'
+        'Household electricity consumption analysis',
+        'Existing solar & inverter compatibility check',
+        'Preliminary FoxESS kWh capacity sizing'
       ],
       spotlight: {
         title: 'Phase Objective',
-        text: 'Determine your property’s exact solar feasibility and calculate how much utility dependency we can offset before committing to a design.',
+        text: 'Understand your home energy needs so your FoxESS battery delivers maximum self-consumption and bill savings.',
         highlight: 'Zero Obligation Assessment'
       }
     },
     {
       id: '02',
-      title: 'Custom Engineering Design',
+      title: 'Custom FoxESS System Design',
       tag: 'System Architecture',
-      desc: 'Our CEC-accredited engineers structure a premium system configuration, mapping panel placements to optimize seasonal energy harvest.',
+      desc: 'Our team configures the ideal FoxESS EQ4800, Mira HV26, or EP11 battery stack paired with a compatible FoxESS hybrid inverter.',
       icon: FileEdit,
       color: 'text-[#2AA9E4]',
       bgColor: 'bg-[#2AA9E4]',
       deliverables: [
-        '3D CAD roof panel placement layout',
-        'Annual solar yield & generation forecast',
-        'Premium inverter & battery wiring schematic'
+        'Tailored FoxESS battery & inverter pairing',
+        'Wall positioning & clearance planning',
+        'Backup circuit & switchboard schematic'
       ],
       spotlight: {
         title: 'Engineering Specs',
-        text: 'Aligning panel strings to minimize voltage drop and maximize panel efficiency under extreme summer temperatures.',
-        highlight: 'Fully Customized Proposals'
+        text: 'Planning neat conduit routes, compliant clearances, and single-phase or three-phase load balancing before install day.',
+        highlight: '100% FoxESS Engineered'
       }
     },
     {
       id: '03',
-      title: 'Professional Installation',
+      title: 'Professional FoxESS Installation',
       tag: 'CEC Certified Construction',
-      desc: 'Our certified installation crews mount racking, deploy smart solar modules, wire inverters, and test safety isolators.',
+      desc: 'Our licensed technicians install your FoxESS battery and inverter with neat cable management, compliant isolators, and safety testing.',
       icon: HardHat,
       color: 'text-emerald-500',
       bgColor: 'bg-emerald-500',
       deliverables: [
-        'Premium mounting rails & framing anchorage',
+        'Neat FoxESS wall mounting & conduit runs',
         'CEC-compliant wiring & safety isolators',
-        'System pressure & isolation verification'
+        'Pre-commissioning isolation & safety checks'
       ],
       spotlight: {
         title: 'Installation Standards',
-        text: 'All structural brackets are sealed for leak-proof protection, and electrical components comply strictly with AS/NZS standards.',
-        highlight: 'Double-Checked Safety Protocols'
+        text: 'Hands-on FoxESS experience in real Australian homes ensures clean finishes and strict AS/NZS electrical compliance.',
+        highlight: 'Quality Workmanship'
       }
     },
     {
       id: '04',
-      title: 'Grid Connection & Support',
+      title: 'Commissioning & Ongoing Support',
       tag: 'Activation & Handover',
-      desc: 'We manage compliance inspections, fast-track grid metering approvals, and set up your real-time performance tracking application.',
+      desc: 'We test your FoxESS system, configure your FoxCloud monitoring app, and provide dedicated local support long after installation.',
       icon: Radio,
       color: 'text-[#1B74BB]',
       bgColor: 'bg-[#1B74BB]',
       deliverables: [
-        'Grid meter reprogramming request',
-        'Compliance certificate submission',
-        'Mobile monitoring dashboard configuration'
+        'Full FoxESS system & backup circuit testing',
+        'FoxCloud mobile app setup & walkthrough',
+        'Direct access to our Sydney & NSW team'
       ],
       spotlight: {
-        title: 'Post-Install Guarantee',
-        text: 'Unlock real-time monitoring of your production, household consumption, and battery bank state right on your smartphone.',
-        highlight: '10-Year Installation Warranty'
+        title: 'Support Beyond Installation',
+        text: 'Know exactly how your FoxESS battery operates and who to call whenever you need guidance or support.',
+        highlight: 'Dedicated FoxESS Support'
       }
     }
   ]
@@ -455,7 +455,7 @@ export default function ProjectsProcess() {
             <span className="h-px w-8 bg-[#FCC200]" />
           </div>
           <h2 className="text-3xl md:text-5xl font-serif font-bold max-w-3xl mx-auto text-slate-900 tracking-tight leading-tight">
-            Our Solar Panel Installation Process 
+            Our FoxESS Battery Installation Process 
           </h2>
           <p className="text-sm md:text-base leading-relaxed text-slate-900 max-w-6xl mx-auto">
           Follow our Solar Panel Installation Process, from assessment to grid connection, delivering reliable solar solutions across Australia.   </p>

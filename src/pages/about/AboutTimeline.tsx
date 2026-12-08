@@ -20,36 +20,36 @@ export default function AboutTimeline() {
   const events = [
     {
       year: '2016',
-      title: 'Our Inception',
-      desc: 'SolEarth was founded in Sydney with a team of just three engineers wanting to make home solar simple, affordable, and durable.',
+      title: 'Our Inception in Sydney',
+      desc: 'Solearth Energy was founded in Sydney with a dedicated engineering team committed to clean, compliant residential solar installations.',
       icon: Compass,
       color: 'text-amber-500 bg-amber-50 border-amber-100'
     },
     {
       year: '2018',
-      title: '1,000+ Installations',
-      desc: 'Expanded operations to Newcastle and Wollongong, achieving a major milestone of 1,000 residential solar installations.',
+      title: 'Expanding Across NSW',
+      desc: 'Grew our field installation teams across Greater Sydney, Newcastle, and Wollongong, surpassing 1,000 residential installations.',
       icon: Zap,
       color: 'text-[#2AA9E4] bg-sky-50 border-sky-100'
     },
     {
       year: '2021',
       title: 'CEC Approved Retailer Status',
-      desc: 'Recognized by the Clean Energy Council as an Approved Retailer, highlighting our commitment to consumer protection and engineering excellence.',
+      desc: 'Recognized by the Clean Energy Council as an Approved Retailer, reflecting our commitment to electrical safety and compliant workmanship.',
       icon: ShieldCheck,
       color: 'text-emerald-500 bg-emerald-50 border-emerald-100'
     },
     {
-      year: '2023',
-      title: 'Battery Storage Boom',
-      desc: 'Launched specialized home hybrid battery packages, helping Australians transition to 24/7 solar independence.',
+      year: '2024',
+      title: '100% FoxESS Specialisation',
+      desc: 'Made the strategic decision to focus exclusively on FoxESS battery and hybrid inverter installations for deeper product mastery.',
       icon: BatteryCharging,
       color: 'text-blue-500 bg-blue-50 border-blue-100'
     },
     {
       year: '2026',
-      title: 'Next-Gen Renewable Hub',
-      desc: 'Operating nationwide offices, offering AI-optimized smart energy audits, and celebrating over 12,000 happy customers.',
+      title: "Sydney's Dedicated FoxESS Specialists",
+      desc: 'Delivering daily FoxESS EQ4800, Mira HV26, and EP11 installations across Sydney & NSW with hands-on commissioning and ongoing support.',
       icon: Sparkles,
       color: 'text-purple-500 bg-purple-50 border-purple-100'
     },
@@ -94,7 +94,7 @@ export default function AboutTimeline() {
             transition={{ duration: 0.5 }}
             className="inline-block text-[#2AA9E4] text-xs font-bold tracking-widest uppercase px-4 py-1.5 bg-[#2AA9E4]/10 border border-[#2AA9E4]/20 rounded-full mb-4"
           >
-            Our Journey
+            Our Evolution
           </motion.div>
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
@@ -103,7 +103,7 @@ export default function AboutTimeline() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-3xl md:text-5xl font-serif max-w-3xl mx-auto font-bold text-[#0a1f44] mb-4"
           >
-           Our Journey to Becoming a Trusted Solar Leader 
+            Our Journey to Becoming Sydney&apos;s FoxESS Specialists
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -112,7 +112,7 @@ export default function AboutTimeline() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-sm md:text-base leading-relaxed text-gray-900"
           >
-Explore the milestones that have made SolEarth one of Australia's trusted solar installation specialists. 
+            Explore the milestones that shaped Solearth Energy into a dedicated FoxESS battery installation specialist across Sydney &amp; NSW.
           </motion.p>
         </div>
 

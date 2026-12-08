@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Check } from 'lucide-react';
 import { useToast } from '../ui/Toast';
+import { WEB3FORMS_KEY, WEB3FORMS_SUBMIT_URL, isWeb3FormsConfigured } from '../../config/web3forms';
 import showcaseBatteries from '../../assets/FoxESS/showcase-batteries.webp';
 import showcaseInverters from '../../assets/FoxESS/showcase-inverters.webp';
 import showcaseModular from '../../assets/FoxESS/showcase-modular.webp';
@@ -80,12 +81,19 @@ export default function InquirySection() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!isWeb3FormsConfigured) {
+      console.error("[Web3Forms] Cannot submit: missing VITE_WEB3FORMS_ACCESS_KEY.");
+      toast.error("Form submissions are currently unavailable.");
+      return;
+    }
     setIsSubmitting(true);
     try {
       const form = new FormData();
-      form.append("access_key", "a7519716-2587-431c-8bdb-7bcfce010f90");
+      const botcheck = e.currentTarget.querySelector<HTMLInputElement>('input[name="botcheck"]')?.checked ?? false;
+      form.append("access_key", WEB3FORMS_KEY);
+      form.append("botcheck", botcheck ? "true" : "");
       form.append("name", formData.name);
       form.append("email", formData.email);
       form.append("phone", formData.phone);
@@ -93,7 +101,7 @@ export default function InquirySection() {
       form.append("category", selectedTab);
       form.append("subject", `Inquiry: ${OPTION_TABS.find(t => t.id === selectedTab)?.label || selectedTab}`);
 
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch(WEB3FORMS_SUBMIT_URL, {
         method: "POST",
         body: form
       });
@@ -256,6 +264,7 @@ export default function InquirySection() {
                     onSubmit={handleSubmit}
                     className="flex flex-col gap-6 relative z-10"
                   >
+                    <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
                     <motion.div variants={formFieldVariants} className="flex flex-col gap-1.5">
                       <label className="text-xs font-bold text-gray-500 uppercase tracking-widest">Full Name *</label>
                       <input
@@ -311,7 +320,7 @@ export default function InquirySection() {
                     <motion.div variants={formFieldVariants} className="mt-4 flex justify-center md:justify-start">
                       <button
                         type="submit"
-                        disabled={isSubmitting}
+                        disabled={isSubmitting || !isWeb3FormsConfigured}
                         className="flex items-center rounded-xl overflow-hidden bg-linear-to-r from-[#28A8E4] to-[#1B74BB] hover:opacity-95 transition-all duration-300 shadow-lg shadow-[#1B74BB]/15 hover:shadow-xl text-white group cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                       >
                         <span className="px-6 py-3.5 font-extrabold text-xs tracking-wider uppercase">

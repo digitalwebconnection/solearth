@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { WEB3FORMS_KEY, WEB3FORMS_SUBMIT_URL, isWeb3FormsConfigured } from "../../config/web3forms";
 import {
   Phone,
   Mail,
@@ -51,12 +52,19 @@ export default function ContactSection() {
   const [sent, setSent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!isWeb3FormsConfigured) {
+      console.error("[Web3Forms] Cannot submit: missing VITE_WEB3FORMS_ACCESS_KEY.");
+      toast.error("Form submissions are currently unavailable.");
+      return;
+    }
     setIsSubmitting(true);
     try {
       const formData = new FormData();
-      formData.append("access_key", "a7519716-2587-431c-8bdb-7bcfce010f90");
+      const botcheck = e.currentTarget.querySelector<HTMLInputElement>('input[name="botcheck"]')?.checked ?? false;
+      formData.append("access_key", WEB3FORMS_KEY);
+      formData.append("botcheck", botcheck ? "true" : "");
       formData.append("name", form.name);
       formData.append("email", form.email);
       formData.append("phone", form.phone);
@@ -64,7 +72,7 @@ export default function ContactSection() {
       formData.append("interest", form.interest);
       formData.append("subject", `New FoxESS Enquiry (${form.interest})`);
 
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch(WEB3FORMS_SUBMIT_URL, {
         method: "POST",
         body: formData,
       });
@@ -105,12 +113,12 @@ export default function ContactSection() {
     >
       {/* ── ANIMATED DRIFTING ORBS ────────────────────────── */}
       <motion.div
-        className="absolute top-0 left-1/4 w-[600px] h-[400px] bg-[#1B74BB]/12 blur-[120px] rounded-full pointer-events-none"
+        className="absolute top-0 left-1/4 w-150 h-100 bg-[#1B74BB]/12 blur-[120px] rounded-full pointer-events-none"
         animate={{ x: [0, 40, 0], y: [0, 30, 0] }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
-        className="absolute bottom-0 right-1/4 w-[500px] h-[350px] bg-[#F8A800]/10 blur-[100px] rounded-full pointer-events-none"
+        className="absolute bottom-0 right-1/4 w-125 h-87.5 bg-[#F8A800]/10 blur-[100px] rounded-full pointer-events-none"
         animate={{ x: [0, -30, 0], y: [0, -25, 0] }}
         transition={{
           duration: 10,
@@ -120,7 +128,7 @@ export default function ContactSection() {
         }}
       />
       <motion.div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 w-[400px] h-[300px] bg-[#10B981]/5 blur-[100px] rounded-full pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 w-100 h-75 bg-[#10B981]/5 blur-[100px] rounded-full pointer-events-none"
         animate={{ scale: [1, 1.2, 1] }}
         transition={{
           duration: 8,
@@ -379,7 +387,7 @@ export default function ContactSection() {
           >
             {/* Animated glow ring */}
             <motion.div
-              className="absolute inset-[-3px] rounded-lg pointer-events-none"
+              className="absolute -inset-0.75 rounded-lg pointer-events-none"
               style={{
                 background:
                   "linear-gradient(135deg, #1B74BB55, #F8A80033, #28A8E455, #F8A80033, #1B74BB55)",
@@ -393,7 +401,7 @@ export default function ContactSection() {
             <div className="relative bg-white/6 backdrop-blur-xl border border-white/12 rounded-lg p-8 sm:p-10 overflow-hidden">
               {/* Animated top accent line */}
               <motion.div
-                className="absolute top-0 left-0 right-0 h-[2px] bg-linear-to-r from-transparent via-[#1B74BB] to-transparent"
+                className="absolute top-0 left-0 right-0 h-0.5 bg-linear-to-r from-transparent via-[#1B74BB] to-transparent"
                 animate={{ opacity: [0.4, 1, 0.4] }}
                 transition={{ duration: 3, repeat: Infinity }}
               />
@@ -464,6 +472,7 @@ export default function ContactSection() {
                   </motion.div>
 
                   <form onSubmit={handleSubmit} className="space-y-4">
+                    <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
                     {[
                       {
                         grid: true,
@@ -581,7 +590,7 @@ export default function ContactSection() {
 
                     <motion.button
                       type="submit"
-                      disabled={isSubmitting}
+                      disabled={isSubmitting || !isWeb3FormsConfigured}
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.65 }}

@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { CheckCircle2, ShieldCheck, Zap } from 'lucide-react'
 import { useToast } from '../../ui/Toast'
+import { WEB3FORMS_KEY, WEB3FORMS_SUBMIT_URL, isWeb3FormsConfigured } from '../../../config/web3forms'
 
 interface ResidentialHeroProps {
   title: string
@@ -29,12 +30,19 @@ export default function ResidentialHero({
   })
   const [loading, setLoading] = useState(false)
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (!isWeb3FormsConfigured) {
+      console.error('[Web3Forms] Cannot submit: missing VITE_WEB3FORMS_ACCESS_KEY.')
+      toast.error('Form submissions are currently unavailable.')
+      return
+    }
     setLoading(true)
     try {
       const form = new FormData()
-      form.append("access_key", "a7519716-2587-431c-8bdb-7bcfce010f90")
+      const botcheck = e.currentTarget.querySelector<HTMLInputElement>('input[name="botcheck"]')?.checked ?? false
+      form.append("access_key", WEB3FORMS_KEY)
+      form.append("botcheck", botcheck ? "true" : "")
       form.append("name", formData.name)
       form.append("email", formData.email)
       form.append("phone", formData.phone)
@@ -42,7 +50,7 @@ export default function ResidentialHero({
       form.append("bill", formData.bill)
       form.append("subject", "Free Residential Solar Assessment Request")
 
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch(WEB3FORMS_SUBMIT_URL, {
         method: "POST",
         body: form
       })
@@ -154,6 +162,7 @@ export default function ResidentialHero({
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-3.5">
+            <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
             <div>
               <label className="block text-[10px] sm:text-[11px] font-black text-slate-900 uppercase tracking-wider mb-1">
                 Full Name
@@ -230,7 +239,7 @@ export default function ResidentialHero({
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading || !isWeb3FormsConfigured}
               className="w-full bg-[#1B74BB] hover:bg-[#FCC200] disabled:bg-slate-300 text-white font-black py-3 rounded-xl shadow-lg transition-colors duration-300 flex items-center justify-center gap-2 text-xs sm:text-sm uppercase tracking-wider mt-2 cursor-pointer border-none"
             >
               {loading ? (

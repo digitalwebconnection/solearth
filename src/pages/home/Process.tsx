@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useToast } from "../ui/Toast";
+import { WEB3FORMS_KEY, WEB3FORMS_SUBMIT_URL, isWeb3FormsConfigured } from "../../config/web3forms";
 import {
   PhoneCall,
   FileEdit,
@@ -103,16 +104,21 @@ export default function Process() {
 
   const handleProposalSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!isWeb3FormsConfigured) {
+      console.error("[Web3Forms] Cannot submit: missing VITE_WEB3FORMS_ACCESS_KEY.");
+      toast.error("Form submissions are currently unavailable.");
+      return;
+    }
     setIsSubmitting(true);
     try {
       const formData = new FormData(e.currentTarget);
-      formData.append("access_key", "a7519716-2587-431c-8bdb-7bcfce010f90");
+      formData.append("access_key", WEB3FORMS_KEY);
       formData.append(
         "subject",
         "New FoxESS Proposal Request via Process Timeline Modal",
       );
 
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch(WEB3FORMS_SUBMIT_URL, {
         method: "POST",
         body: formData,
       });
@@ -406,6 +412,7 @@ export default function Process() {
                 onSubmit={handleProposalSubmit}
                 className="space-y-3"
               >
+                <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
                 {/* Name + Phone — 2-col always */}
                 <div className="grid grid-cols-2 gap-2">
                   <div className="min-w-0">
@@ -455,7 +462,7 @@ export default function Process() {
               <button
                 type="submit"
                 form="proposal-form"
-                disabled={isSubmitting}
+                disabled={isSubmitting || !isWeb3FormsConfigured}
                 className="w-full py-2.5 bg-linear-to-r from-orange-500 to-amber-500 hover:opacity-95 active:scale-[0.98] text-white font-extrabold text-sm rounded-xl shadow-lg transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? "Sending..." : "Send Proposal Request"}

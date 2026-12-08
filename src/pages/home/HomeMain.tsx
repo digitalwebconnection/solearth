@@ -1,26 +1,28 @@
+import { Suspense, lazy } from "react";
 import { Helmet } from "react-helmet-async";
 import HeroSection from "./HeroSection";
-import WhyFoxessSection from "./WhyFoxessSection";
-import InstallationExperienceSection from "./InstallationExperienceSection";
-import MarqueeBelt from "./MarqueeBelt";
-import ExpertsBanner from "./ExpertsBanner";
-// import ServicesSection from './ServicesSection'
-import SolarCalculator from "./SolarCalculator";
-import PackagesSection from "./PackagesSection";
-import InquirySection from "./InquirySection";
-import BatterySection from "./BatterySection";
-import WhyUsSection from "./WhyUsSection";
-import TestimonialsSection from "./TestimonialsSection";
-import ConsultationSection from "./ConsultationSection";
-import BrandPartnersSection from "./BrandPartnersSection";
-import Products from "./Products";
-import Process from "./Process";
-import ScrollCarousel, { type ScrollCarouselItem } from "../../components/ScrollCarousel";
+import type { ScrollCarouselItem } from "../../components/ScrollCarousel";
 import phase1Img from "../../assets/FoxESS/phase-01-assessment.webp";
 import phase2Img from "../../assets/FoxESS/phase-02-design.webp";
 import phase3Img from "../../assets/FoxESS/phase-03-installation.webp";
 import phase4Img from "../../assets/FoxESS/phase-04-commissioning.webp";
 import showcaseComplete from "../../assets/FoxESS/showcase-complete.webp";
+
+const WhyFoxessSection = lazy(() => import("./WhyFoxessSection"));
+const InstallationExperienceSection = lazy(() => import("./InstallationExperienceSection"));
+const ExpertsBanner = lazy(() => import("./ExpertsBanner"));
+const Products = lazy(() => import("./Products"));
+const MarqueeBelt = lazy(() => import("./MarqueeBelt"));
+const SolarCalculator = lazy(() => import("./SolarCalculator"));
+const PackagesSection = lazy(() => import("./PackagesSection"));
+const InquirySection = lazy(() => import("./InquirySection"));
+const Process = lazy(() => import("./Process"));
+const ScrollCarousel = lazy(() => import("../../components/ScrollCarousel"));
+const BatterySection = lazy(() => import("./BatterySection"));
+const WhyUsSection = lazy(() => import("./WhyUsSection"));
+const TestimonialsSection = lazy(() => import("./TestimonialsSection"));
+const ConsultationSection = lazy(() => import("./ConsultationSection"));
+const BrandPartnersSection = lazy(() => import("./BrandPartnersSection"));
 
 const JOURNEY_CAROUSEL_ITEMS: ScrollCarouselItem[] = [
   {
@@ -84,26 +86,28 @@ export default function HomeMain() {
         <meta property="og:url" content="https://solearthenergy.com.au/" />
       </Helmet>
       <HeroSection />
-      <WhyFoxessSection />
-      <InstallationExperienceSection />
-      <ExpertsBanner />
-      <Products />
-      <MarqueeBelt />
-      {/* <ServicesSection /> */}
-      <SolarCalculator />
-      <PackagesSection />
-      <InquirySection />
-      <Process />
-      <ScrollCarousel
-        items={JOURNEY_CAROUSEL_ITEMS}
-        label="FOXESS INSTALLATION JOURNEY"
-        heading="Your FoxESS Journey, Step by Step."
-      />
-      <BatterySection />
-      <WhyUsSection />
-      <TestimonialsSection />
-      <ConsultationSection />
-      <BrandPartnersSection />
+      <Suspense fallback={<div className="min-h-[320px]" />}>
+        <WhyFoxessSection />
+        <InstallationExperienceSection />
+        <ExpertsBanner />
+        <Products />
+        <MarqueeBelt />
+        {/* <ServicesSection /> */}
+        <SolarCalculator />
+        <PackagesSection />
+        <InquirySection />
+        <Process />
+        <ScrollCarousel
+          items={JOURNEY_CAROUSEL_ITEMS}
+          label="FOXESS INSTALLATION JOURNEY"
+          heading="Your FoxESS Journey, Step by Step."
+        />
+        <BatterySection />
+        <WhyUsSection />
+        <TestimonialsSection />
+        <ConsultationSection />
+        <BrandPartnersSection />
+      </Suspense>
     </>
   );
 }

@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import { CheckCircle2, ShieldCheck, Building2 } from 'lucide-react'
 import { useToast } from '../../ui/Toast'
+import { WEB3FORMS_KEY, WEB3FORMS_SUBMIT_URL, isWeb3FormsConfigured } from '../../../config/web3forms'
 
 interface CommercialHeroProps {
   tagline: string
@@ -25,12 +26,19 @@ export default function CommercialHero({
   })
   const [loading, setLoading] = useState(false)
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (!isWeb3FormsConfigured) {
+      console.error('[Web3Forms] Cannot submit: missing VITE_WEB3FORMS_ACCESS_KEY.')
+      toast.error('Form submissions are currently unavailable.')
+      return
+    }
     setLoading(true)
     try {
       const form = new FormData()
-      form.append("access_key", "a7519716-2587-431c-8bdb-7bcfce010f90")
+      const botcheck = e.currentTarget.querySelector<HTMLInputElement>('input[name="botcheck"]')?.checked ?? false
+      form.append("access_key", WEB3FORMS_KEY)
+      form.append("botcheck", botcheck ? "true" : "")
       form.append("businessName", formData.businessName)
       form.append("contactPerson", formData.contactPerson)
       form.append("email", formData.email)
@@ -39,7 +47,7 @@ export default function CommercialHero({
       form.append("bill", formData.bill)
       form.append("subject", `Commercial Proposal Request from ${formData.businessName}`)
 
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch(WEB3FORMS_SUBMIT_URL, {
         method: "POST",
         body: form
       })
@@ -191,6 +199,7 @@ export default function CommercialHero({
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4 relative z-10">
+            <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
             <div>
               <label className="block text-[11px] font-black text-[#FCC200] uppercase tracking-wider mb-1.5">
                 Business Name
@@ -281,7 +290,7 @@ export default function CommercialHero({
 
             <motion.button
               type="submit"
-              disabled={loading}
+              disabled={loading || !isWeb3FormsConfigured}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="w-full bg-[#FCC200] hover:bg-[#ffaa22] disabled:bg-slate-500 text-black font-black py-3 rounded-xl shadow-lg transition-colors duration-300 flex items-center justify-center gap-2 text-sm uppercase tracking-wider mt-4 cursor-pointer"

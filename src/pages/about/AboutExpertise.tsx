@@ -3,6 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Check, X, ArrowRight } from 'lucide-react'
 import SplitText from '../../components/SplitText'
 import { useQuoteModal } from '../../components/QuoteModal'
+import foxessCompleteImg from '../../assets/FoxESS/showcase-complete.webp'
+import foxessBatteriesImg from '../../assets/FoxESS/showcase-batteries.webp'
+import phase4Img from '../../assets/FoxESS/phase-04-commissioning.webp'
 
 export default function AboutExpertise() {
   const { openQuoteModal } = useQuoteModal()
@@ -23,56 +26,56 @@ export default function AboutExpertise() {
   const solutions = [
     {
       id: 1,
-      title: 'Smart Residential Solar Solutions for Energy Independence',
-      shortDesc: 'Power your home with premium Residential Solar Installation in Australia designed to reduce electricity bills and maximize long-term energy savings.',
-      detailedDesc: ' Power your home with premium Residential Solar Installation in Australia designed to reduce electricity bills and maximize long-term energy savings. Our CEC-certified solar experts install high-performance solar systems tailored for Australian homes, delivering reliable renewable energy, battery storage integration, and smart energy monitoring.',
-      tagline: 'Empowering Australian homes with solar independence.',
-      img: '/images/solar/solar-panel-rooftop.webp',
-      tag: 'Residential Solar',
+      title: 'FoxESS Hybrid Battery Installations',
+      shortDesc: 'Complete FoxESS EQ4800, Mira HV26, and EP11 battery installations paired with FoxESS hybrid inverters for Sydney & NSW homes.',
+      detailedDesc: 'Our core speciality is designing and installing complete FoxESS battery and hybrid inverter systems tailored to your household energy profile. From modular high-voltage stacks to slimline wall-mounted units, every system is engineered for neat positioning, compliant cabling, and dependable day-and-night performance.',
+      tagline: '100% FoxESS battery & hybrid inverter installations.',
+      img: foxessCompleteImg,
+      tag: 'FoxESS Hybrid',
       color: 'bg-emerald-500 border-emerald-100 text-emerald-600',
       features: [
-        'Tier-1 Solar Panels with up to 21.8% efficiency for maximum power generation',
-        'Advanced Solar Battery Storage Solutions compatible with Tesla and Sigenergy systems',
-        'Smart Solar Monitoring App for real-time energy production and consumption tracking',
-        'Complete Government Solar Rebate Assistance and CEC-Certified Installation',
-        '25-Year Solar Panel Performance Warranty and 10-Year Workmanship Guarantee',
-        'Customized Solar Energy Solutions for Australian households'
+        'FoxESS EQ4800, Mira HV26, ECS4300H, and EP11 modular battery configurations',
+        'Matched FoxESS H1, H3, and KH series single-phase and three-phase hybrid inverters',
+        'FoxCloud Smart Monitoring App setup for real-time solar and battery tracking',
+        'Backup circuit configuration for essential household appliances during outages',
+        'Clean, compliant installation by CEC-accredited technicians across Sydney & NSW',
+        'Tailored kWh battery sizing based on your actual electricity bills and usage'
       ]
     },
     {
       id: 2,
-      title: 'Commercial Solar Installation Solutions',
-      shortDesc: 'Reduce operating costs and future-proof your business with industry-leading Commercial Solar Installation in Australia.',
-      detailedDesc: 'Reduce operating costs and future-proof your business with industry-leading Commercial Solar Installation in Australia. We design and install high-performance solar energy systems for offices, warehouses, manufacturing facilities, retail centres, farms, and industrial properties. Our CEC-accredited team delivers tailored commercial solar solutions that help businesses lower electricity expenses, improve sustainability, and maximize long-term ROI.',
-      tagline: 'Offsetting operational costs through sustainable commercial design.',
-      img: '/images/solar/solar-residential-house.webp',
-      tag: 'Commercial Solar',
+      title: 'Existing Solar Battery Retrofits',
+      shortDesc: 'Add genuine FoxESS battery storage to your existing rooftop solar system with full inverter and switchboard compatibility checks.',
+      detailedDesc: 'Already have rooftop solar panels? We evaluate your existing solar array, inverter setup, and switchboard capacity to integrate FoxESS battery storage cleanly. Our team handles battery sizing, AC-coupled or hybrid upgrades, and full commissioning so you capture surplus daytime solar for evening use.',
+      tagline: 'Seamless FoxESS storage upgrades for existing solar homes.',
+      img: foxessBatteriesImg,
+      tag: 'Battery Retrofit',
       color: 'bg-amber-500 border-amber-100 text-amber-600',
       features: [
-        'High-efficiency commercial solar panels and advanced inverter technology for maximum energy output',
-        'Commercial solar battery storage solutions to reduce peak demand charges and increase energy independence',
-        'Flexible solar financing, Power Purchase Agreements (PPA), and tailored business energy solutions',
-        'Grid integration, net metering, and export management for optimized energy performance',
-        'Detailed solar ROI analysis, energy savings forecasts, and business case reporting',
-        'Ongoing system monitoring, preventive maintenance, and performance optimization'
+        'Full assessment of your existing rooftop solar panels and inverter compatibility',
+        'Custom FoxESS battery sizing to maximise evening self-consumption',
+        'Single-phase and three-phase switchboard integration and export management',
+        'Neat surface-mounted conduit routing and compliant isolator placement',
+        'Time-of-use tariff optimisation to reduce peak evening grid imports',
+        'Clear system documentation and homeowner handover'
       ]
     },
     {
       id: 3,
-      title: 'Industrial Solar Engineering & Construction',
-      shortDesc: 'Powering heavy machinery, factories, and logistics fleets with utility-scale solar arrays. Complete EPC project management.',
-      detailedDesc: 'Power large-scale industrial operations with advanced Industrial Solar EPC Solutions in Australia. Our turnkey Engineering, Procurement, and Construction (EPC) services help factories, manufacturing plants, warehouses, mining facilities, and logistics hubs reduce energy costs, improve operational efficiency, and achieve sustainability goals. We deliver end-to-end industrial solar projects designed for maximum performance, reliability, and long-term ROI.',
-      tagline: 'Mega-watt scale solar engineering for heavy industrial assets.',
-      img: '/images/solar/solar-ground-mounted.webp',
-      tag: 'Industrial EPC',
+      title: 'Commissioning & Ongoing FoxESS Support',
+      shortDesc: 'Full safety testing, FoxCloud app walkthroughs, and local Sydney & NSW support long after your FoxESS installation is complete.',
+      detailedDesc: 'Our relationship does not end when the tools are packed away. Every FoxESS installation includes thorough commissioning, safety verification, and a step-by-step walkthrough of how your battery operates—backed by a local FoxESS specialist team you can actually speak to whenever you need assistance.',
+      tagline: 'Specialist support before, during, and beyond installation.',
+      img: phase4Img,
+      tag: 'Support Beyond Install',
       color: 'bg-[#2AA9E4] border-sky-100 text-sky-600',
       features: [
-        'Utility-scale solar engineering and custom industrial system design solutions',
-        'High-voltage infrastructure, substation integration, and grid connectivity expertise',
-        'Commercial Battery Energy Storage Systems (BESS) for peak demand reduction and energy resilience',
-        'Turnkey EPC project management including procurement, construction, and commissioning',
-        'Advanced energy monitoring, SCADA integration, and performance optimization services',
-        'Comprehensive feasibility studies, ROI analysis, and energy savings forecasting'
+        'Comprehensive pre-handover electrical safety and functional testing',
+        'Guided FoxCloud app onboarding and battery mode configuration',
+        'Direct access to local FoxESS specialists rather than generic call centres',
+        'Firmware verification and system health checks during commissioning',
+        'Clear guidance on backup operation, tariffs, and seasonal performance',
+        'Ongoing Sydney & New South Wales support whenever you have questions'
       ]
     }
   ]
@@ -92,14 +95,14 @@ export default function AboutExpertise() {
             transition={{ duration: 0.5 }}
             className="inline-block text-[#2AA9E4] text-xs font-bold tracking-widest uppercase px-5 py-2 bg-[#2AA9E4]/10 border border-[#2AA9E4]/20 rounded-full"
           >
-            Solar Expertise
+            FoxESS Expertise
           </motion.div>
         </div>
 
         <div className="text-center max-w-3xl mx-auto mb-10">
 
           <SplitText
-            text="End-to-End Solar Solutions Built for Performance "
+            text="FoxESS Storage Solutions Built for Performance "
             tag="h2"
             className="text-2xl sm:text-3xl md:text-5xl font-serif font-bold text-[#0a1f44] mb-4 tracking-tight leading-tight"
             delay={50}
@@ -114,7 +117,7 @@ export default function AboutExpertise() {
           />
 
           <SplitText
-            text="Expertly engineered solar solutions delivering reliable clean energy across Australia. "
+            text="Tailored FoxESS battery and hybrid inverter installations across Sydney and New South Wales. "
             tag="p"
             className="text-xs sm:text-sm md:text-base leading-relaxed text-gray-950 max-w-2xl mx-auto"
             delay={25}

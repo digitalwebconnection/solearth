@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Mail, MapPin, Send, CheckCircle2 } from "lucide-react";
 import { useToast } from "../ui/Toast";
+import { WEB3FORMS_KEY, WEB3FORMS_SUBMIT_URL, isWeb3FormsConfigured } from "../../config/web3forms";
 
 interface ContactFormSectionProps {
   selectedSubject?: string;
@@ -43,19 +44,26 @@ export default function ContactFormSection({
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!isWeb3FormsConfigured) {
+      console.error("[Web3Forms] Cannot submit: missing VITE_WEB3FORMS_ACCESS_KEY.");
+      toast.error("Form submissions are currently unavailable.");
+      return;
+    }
     setIsSubmitting(true);
     try {
       const form = new FormData();
-      form.append("access_key", "a7519716-2587-431c-8bdb-7bcfce010f90");
+      const botcheck = e.currentTarget.querySelector<HTMLInputElement>('input[name="botcheck"]')?.checked ?? false;
+      form.append("access_key", WEB3FORMS_KEY);
+      form.append("botcheck", botcheck ? "true" : "");
       form.append("name", `${formData.firstName} ${formData.lastName}`);
       form.append("email", formData.email);
       form.append("phone", formData.phone);
       form.append("subject", formData.subject);
       form.append("message", formData.message);
 
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch(WEB3FORMS_SUBMIT_URL, {
         method: "POST",
         body: form,
       });
@@ -111,9 +119,9 @@ export default function ContactFormSection({
                   <Phone className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="text-slate-900 text-[10px] font-black uppercase tracking-wider mb-1">
+                  <h3 className="text-slate-900 text-[10px] font-black uppercase tracking-wider mb-1">
                     Call Hotline
-                  </h4>
+                  </h3>
                   <a
                     href="tel:61435359431"
                     className="text-slate-800 font-extrabold text-sm hover:text-[#1B74BB] transition"
@@ -132,9 +140,9 @@ export default function ContactFormSection({
                   <Mail className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="text-slate-900 text-[10px] font-black uppercase tracking-wider mb-1">
+                  <h3 className="text-slate-900 text-[10px] font-black uppercase tracking-wider mb-1">
                     Send Email
-                  </h4>
+                  </h3>
                   <a
                     href="mailto:info@solearthenergy.com.au"
                     className="text-slate-800 font-extrabold text-sm hover:text-[#1B74BB] transition"
@@ -153,9 +161,9 @@ export default function ContactFormSection({
                   <MapPin className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="text-slate-900 text-[10px] font-black uppercase tracking-wider mb-1">
+                  <h3 className="text-slate-900 text-[10px] font-black uppercase tracking-wider mb-1">
                     Head Office — Norwest
-                  </h4>
+                  </h3>
                   <p className="text-slate-800 font-extrabold text-sm leading-tight">
                     Suite 20/1 Maitland Pl
                   </p>
@@ -189,6 +197,7 @@ export default function ContactFormSection({
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                   >
+                    <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       <div className="flex flex-col gap-1.5">
                         <label className="text-xs font-black text-slate-900 uppercase tracking-wider">
@@ -318,7 +327,7 @@ export default function ContactFormSection({
                     <div className="pt-2">
                       <button
                         type="submit"
-                        disabled={isSubmitting}
+                        disabled={isSubmitting || !isWeb3FormsConfigured}
                         className="w-full flex items-center justify-center rounded-xl bg-[#1B74BB] hover:bg-[#003375] transition-colors py-4 px-6 text-white font-extrabold text-sm tracking-wider uppercase gap-2 cursor-pointer shadow-md hover:shadow-lg active:scale-[0.99] border-none disabled:opacity-75 disabled:cursor-not-allowed"
                       >
                         <span>

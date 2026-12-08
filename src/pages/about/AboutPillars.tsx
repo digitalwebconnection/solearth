@@ -1,6 +1,10 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Shield, Sun, Users, Award } from 'lucide-react'
+import foxessBatteriesImg from '../../assets/FoxESS/showcase-batteries.webp'
+import phase3Img from '../../assets/FoxESS/phase-03-installation.webp'
+import showcaseCompleteImg from '../../assets/FoxESS/showcase-complete.webp'
+import phase4Img from '../../assets/FoxESS/phase-04-commissioning.webp'
 
 export default function AboutPillars() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
@@ -9,33 +13,33 @@ export default function AboutPillars() {
     {
       id: '01',
       icon: Sun,
-      title: 'Premium Engineering',
-      desc: 'We install high-performance Tier-1 panels and state-of-the-art inverters designed to maximize clean energy output, even in harsh Australian heat.',
-      img: '/images/solar/solar-residential-house.webp',
+      title: '100% FoxESS Focus',
+      desc: "We don't divide our attention across competing battery brands. FoxESS is our exclusive battery installation speciality across Sydney and NSW.",
+      img: foxessBatteriesImg,
       color: 'from-amber-500/20 to-amber-600/20 border-amber-500/30 text-amber-400'
     },
     {
       id: '02',
       icon: Shield,
-      title: 'Uncompromised Safety',
-      desc: 'Safety is at our core. Every single technician is a fully certified, CEC-accredited installer working to strict safety guidelines and Australian electrical regulations.',
-      img: '/images/solar/solar-engineer-panel.webp',
+      title: 'Hands-On Experience',
+      desc: 'Our expertise comes from installing and commissioning FoxESS battery and hybrid inverter systems in real Australian homes, not just reading brochures.',
+      img: phase3Img,
       color: 'from-sky-500/20 to-sky-600/20 border-[#2AA9E4]/30 text-sky-400'
     },
     {
       id: '03',
       icon: Users,
-      title: 'Customer-First Approach',
-      desc: 'We make transitioning to solar easy. Our domestic customer care and engineering teams guide you through every design, rebate filing, and maintenance phase.',
-      img: '/images/solar/solar-tech-worker.webp',
+      title: 'Compliant Workmanship',
+      desc: 'Every FoxESS installation is completed to strict Australian electrical standards with neat cable management, safe positioning, and clean finishes.',
+      img: showcaseCompleteImg,
       color: 'from-blue-500/20 to-blue-600/20 border-blue-500/30 text-blue-400'
     },
     {
       id: '04',
       icon: Award,
-      title: 'Industry Warranties',
-      desc: 'Rest easy with warranties that protect your pocket. Enjoy a 25-year panel performance warranty and a 10-year workmanship warranty on our professional installations.',
-      img: '/images/solar/solar-smart-home.webp',
+      title: 'Support Beyond Install',
+      desc: 'We stay with you after commissioning—helping you understand your FoxESS system, FoxCloud monitoring app, and daily operating modes.',
+      img: phase4Img,
       color: 'from-emerald-500/20 to-emerald-600/20 border-emerald-500/30 text-emerald-400'
     }
   ]
@@ -79,7 +83,7 @@ export default function AboutPillars() {
             transition={{ duration: 0.5 }}
             className="inline-block text-[#2AA9E4] text-xs font-bold tracking-widest uppercase px-4 py-1.5 bg-[#2AA9E4]/10 border border-[#2AA9E4]/20 rounded-full mb-4"
           >
-            How We Deliver Excellence
+            Why Specialisation Matters
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -88,7 +92,7 @@ export default function AboutPillars() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight"
           >
- Trusted Standards. Proven Results. 
+            Built Around FoxESS. Backed by Experience.
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -97,7 +101,8 @@ export default function AboutPillars() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-sm md:text-base leading-relaxed text-white"
           >
-          Our success is built on quality workmanship, engineering excellence and complete transparency. </motion.p>
+            Our approach combines single-brand FoxESS mastery, hands-on installation experience, and dedicated customer care.
+          </motion.p>
         </div>
 
         {/* Desktop View: Horizontal Expandable Flex Accordion */}

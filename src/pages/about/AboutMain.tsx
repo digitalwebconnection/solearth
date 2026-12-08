@@ -12,11 +12,11 @@ export default function AboutMain() {
   return (
     <>
       <Helmet>
-        <title>About Us | SolEarth Energy Australia</title>
-        <meta name="description" content="Discover SolEarth Energy's mission, values, and our commitment to bringing clean, reliable, and sustainable solar energy solutions to homes and businesses across Australia." />
+        <title>About Us | Solearth Energy — Sydney&apos;s FoxESS Battery Specialists</title>
+        <meta name="description" content="Discover Solearth Energy's exclusive focus on FoxESS battery and hybrid inverter installations across Sydney and New South Wales — built on hands-on experience, quality workmanship, and ongoing support." />
         <link rel="canonical" href="https://solearthenergy.com.au/about" />
-        <meta property="og:title" content="About Us | SolEarth Energy Australia" />
-        <meta property="og:description" content="Discover SolEarth Energy's mission, values, and our commitment to bringing clean, reliable, and sustainable solar energy solutions to homes and businesses across Australia." />
+        <meta property="og:title" content="About Us | Solearth Energy — Sydney's FoxESS Battery Specialists" />
+        <meta property="og:description" content="Discover Solearth Energy's exclusive focus on FoxESS battery and hybrid inverter installations across Sydney and New South Wales — built on hands-on experience, quality workmanship, and ongoing support." />
         <meta property="og:url" content="https://solearthenergy.com.au/about" />
       </Helmet>
       <AboutHero />

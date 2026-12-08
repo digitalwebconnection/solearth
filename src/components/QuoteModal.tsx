@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react'
 import { X, Send, Zap, CheckCircle } from 'lucide-react'
 import { useToast } from '../pages/ui/Toast'
+import { WEB3FORMS_KEY, WEB3FORMS_SUBMIT_URL, isWeb3FormsConfigured } from '../config/web3forms'
 import logo from '../assets/Frame 1 (3).webp'
 
 interface QuoteModalContextType {
@@ -45,13 +46,20 @@ export const QuoteModalProvider: React.FC<{ children: React.ReactNode }> = ({ ch
 
   const reset = () => { setName(''); setEmail(''); setPhone(''); setSuburb(''); setSystemType('residential'); setBillRange('$200-$400') }
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (!isWeb3FormsConfigured) {
+      console.error('[Web3Forms] Cannot submit: missing VITE_WEB3FORMS_ACCESS_KEY.')
+      toast.error('Form submissions are currently unavailable.')
+      return
+    }
     if (!name.trim() || !email.trim() || !phone.trim()) { toast.error('Please fill in all required fields.'); return }
     setIsSubmitting(true)
     try {
       const form = new FormData()
-      form.append("access_key", "a7519716-2587-431c-8bdb-7bcfce010f90")
+      const botcheck = e.currentTarget.querySelector<HTMLInputElement>('input[name="botcheck"]')?.checked ?? false
+      form.append("access_key", WEB3FORMS_KEY)
+      form.append("botcheck", botcheck ? "true" : "")
       form.append("name", name)
       form.append("email", email)
       form.append("phone", phone)
@@ -61,7 +69,7 @@ export const QuoteModalProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       form.append("source", source)
       form.append("subject", `New Solar Quote Request via Modal (Source: ${source})`)
 
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch(WEB3FORMS_SUBMIT_URL, {
         method: "POST",
         body: form
       })
@@ -133,6 +141,7 @@ export const QuoteModalProvider: React.FC<{ children: React.ReactNode }> = ({ ch
                 </div>
               ) : (
                 <form id="qf" onSubmit={handleSubmit}>
+                  <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
                   <div className="space-y-2.5">
 
                     {/* Full Name */}
@@ -193,7 +202,7 @@ export const QuoteModalProvider: React.FC<{ children: React.ReactNode }> = ({ ch
             {/* ── FOOTER / SUBMIT ── */}
             {!isSuccess && (
               <div className="shrink-0 px-4 pb-5 pt-2.5 border-t border-slate-800 bg-[#070d1a]">
-                <button type="submit" form="qf" disabled={isSubmitting}
+                <button type="submit" form="qf" disabled={isSubmitting || !isWeb3FormsConfigured}
                   className="w-full h-11 flex items-center justify-center gap-2 rounded-xl font-bold text-sm text-white bg-linear-to-r from-amber-600 via-amber-500 to-orange-500 hover:from-amber-700 hover:to-orange-600 active:scale-[0.98] transition-all duration-200 shadow-lg disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">
                   {isSubmitting ? (
                     <>

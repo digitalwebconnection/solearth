@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { gsap } from "gsap";
-import logo from "../assets/Frame 1 (3).webp";
+import logo from "../assets/logo-optimized.webp";
 import { Link, useLocation } from "react-router-dom";
 import {
   Sun,
@@ -294,7 +293,7 @@ function ServicesMegaMenu({
           : "opacity-0 scale-y-95 pointer-events-none"
       }`}
     >
-      <div className="grid grid-cols-12 min-h-[420px]">
+      <div className="grid grid-cols-12 min-h-105">
         {/* Left Side: Category Tabs (35% width / col-span-4) */}
         <div className="col-span-4 bg-slate-50/70 p-6 border-r border-slate-100 flex flex-col justify-between">
           <div className="space-y-3">
@@ -374,7 +373,7 @@ function ServicesMegaMenu({
             </div>
 
             {/* Dynamic Grid */}
-            <div className="grid grid-cols-2 pb-10 gap-3 max-h-[300px] overflow-y-auto pr-1">
+            <div className="grid grid-cols-2 pb-10 gap-3 max-h-75 overflow-y-auto pr-1">
               {SERVICES_MAP[activeCategory].map((item) => (
                 <Link
                   key={item.name}
@@ -563,7 +562,7 @@ function ProductsMegaMenu({
           : "opacity-0 scale-y-95 pointer-events-none"
       }`}
     >
-      <div className="grid grid-cols-12 min-h-[420px]">
+      <div className="grid grid-cols-12 min-h-105">
         {/* Left Side: Category Tabs (35% width / col-span-4) */}
         <div className="col-span-4 bg-slate-50/70 p-6 border-r border-slate-100 flex flex-col justify-between">
           <div className="space-y-3">
@@ -642,7 +641,7 @@ function ProductsMegaMenu({
             </div>
 
             {/* Dynamic Grid */}
-            <div className="grid grid-cols-2 pb-10 gap-3 max-h-[300px] overflow-y-auto pr-1 scrollbar-thin scrollbar-thumb-slate-100 hover:scrollbar-thumb-slate-200">
+            <div className="grid grid-cols-2 pb-10 gap-3 max-h-75 overflow-y-auto pr-1 scrollbar-thin scrollbar-thumb-slate-100 hover:scrollbar-thumb-slate-200">
               {PRODUCTS_MAP[activeCategory].map((item) => (
                 <Link
                   key={item.slug}
@@ -804,64 +803,21 @@ export default function Navbar() {
     setMobileSubExpanded(null);
   }, [mobileExpanded]);
 
-  const handleMouseEnter = (e: React.MouseEvent<HTMLElement>) => {
-    const btn = e.currentTarget;
-    const label = btn.querySelector(".pill-label");
-    const labelHover = btn.querySelector(".pill-label-hover");
-    if (label && labelHover) {
-      gsap.to(label, {
-        y: -22,
-        duration: 0.3,
-        ease: "power2.out",
-        overwrite: "auto",
-      });
-      gsap.fromTo(
-        labelHover,
-        { y: 22, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.3,
-          ease: "power2.out",
-          overwrite: "auto",
-        },
-      );
-    }
-  };
-
-  const handleMouseLeave = (e: React.MouseEvent<HTMLElement>) => {
-    const btn = e.currentTarget;
-    const label = btn.querySelector(".pill-label");
-    const labelHover = btn.querySelector(".pill-label-hover");
-    if (label && labelHover) {
-      gsap.to(label, {
-        y: 0,
-        duration: 0.25,
-        ease: "power2.out",
-        overwrite: "auto",
-      });
-      gsap.to(labelHover, {
-        y: 22,
-        opacity: 0,
-        duration: 0.25,
-        ease: "power2.out",
-        overwrite: "auto",
-      });
-    }
-  };
-
   return (
     <header className="fixed top-4 left-0 right-0 z-50 font-serif">
       <div
         ref={navRef}
         className="relative w-[95%] mx-auto bg-white rounded-full border border-gray-200 shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
       >
-        <div className="flex items-center justify-between h-[74px] px-6 lg:px-4">
+        <div className="flex items-center justify-between h-18.5 px-6 lg:px-4">
           {/* Logo */}
           <Link to="/" className="flex items-center shrink-0">
             <img
               src={logo}
               alt="Solearth Energy"
+              width={84}
+              height={56}
+              decoding="async"
               className="h-14 w-auto object-contain"
             />
           </Link>
@@ -872,14 +828,12 @@ export default function Navbar() {
               <div
                 key={link.label}
                 className="relative"
-                onMouseEnter={(e) => {
-                  handleMouseEnter(e);
+                onMouseEnter={() => {
                   if (link.children) {
                     handleDropdownOpen(link.label);
                   }
                 }}
-                onMouseLeave={(e) => {
-                  handleMouseLeave(e);
+                onMouseLeave={() => {
                   if (link.children) {
                     handleDropdownClose();
                   }
@@ -893,15 +847,17 @@ export default function Navbar() {
                         openDropdown === link.label ? null : link.label,
                       );
                     }}
-                    className={`flex items-center gap-1 px-3 py-2 text-[15px] font-semibold transition-all duration-200 overflow-hidden ${
+                    className={`group flex items-center gap-1 px-3 py-2 text-[15px] font-semibold transition-all duration-200 overflow-hidden ${
                       activeLink === link.label
                         ? "text-[#FCC200]"
                         : "text-[#1B74BB] hover:text-[#2AA9E4]"
                     }`}
                   >
-                    <span className="relative inline-block overflow-hidden h-[22px] leading-[22px]">
-                      <span className="pill-label block">{link.label}</span>
-                      <span className="pill-label-hover absolute left-0 top-0 block text-[#2AA9E4] translate-y-[22px] opacity-0">
+                    <span className="relative inline-block overflow-hidden h-5.5 leading-5.5">
+                      <span className="pill-label block transition-transform duration-300 ease-out group-hover:-translate-y-5.5">
+                        {link.label}
+                      </span>
+                      <span className="pill-label-hover absolute left-0 top-0 block text-[#2AA9E4] translate-y-5.5 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
                         {link.label}
                       </span>
                     </span>
@@ -929,15 +885,17 @@ export default function Navbar() {
                       setActiveLink(link.label);
                       setOpenDropdown(null);
                     }}
-                    className={`flex items-center gap-1 px-3 py-2 text-[15px] font-semibold transition-all duration-200 overflow-hidden ${
+                    className={`group flex items-center gap-1 px-3 py-2 text-[15px] font-semibold transition-all duration-200 overflow-hidden ${
                       activeLink === link.label
                         ? "text-[#FCC200]"
                         : "text-[#1B74BB] hover:text-[#2AA9E4]"
                     }`}
                   >
-                    <span className="relative inline-block overflow-hidden h-[22px] leading-[22px]">
-                      <span className="pill-label block">{link.label}</span>
-                      <span className="pill-label-hover absolute left-0 top-0 block text-[#2AA9E4] translate-y-[22px] opacity-0">
+                    <span className="relative inline-block overflow-hidden h-5.5 leading-5.5">
+                      <span className="pill-label block transition-transform duration-300 ease-out group-hover:-translate-y-5.5">
+                        {link.label}
+                      </span>
+                      <span className="pill-label-hover absolute left-0 top-0 block text-[#2AA9E4] translate-y-5.5 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
                         {link.label}
                       </span>
                     </span>
@@ -945,7 +903,7 @@ export default function Navbar() {
                 )}
 
                 {activeLink === link.label && (
-                  <div className="h-[3px] bg-[#FCC200] rounded-full mx-auto w-8" />
+                  <div className="h-0.75 bg-[#FCC200] rounded-full mx-auto w-8" />
                 )}
 
                 {link.children &&
@@ -1045,7 +1003,7 @@ export default function Navbar() {
 
           {/* Drawer contents */}
           <div
-            className={`absolute top-0 right-0 bottom-0 h-full w-[88%] max-w-[420px] bg-white flex flex-col justify-between transition-transform duration-300 ease-out shadow-2xl ${
+            className={`absolute top-0 right-0 bottom-0 h-full w-[88%] max-w-105 bg-white flex flex-col justify-between transition-transform duration-300 ease-out shadow-2xl ${
               mobileOpen ? "translate-x-0" : "translate-x-full"
             }`}
           >
@@ -1062,6 +1020,9 @@ export default function Navbar() {
                 <img
                   src={logo}
                   alt="Solearth Energy"
+                  width={60}
+                  height={40}
+                  decoding="async"
                   className="h-10 w-auto object-contain"
                 />
               </Link>
@@ -1108,7 +1069,7 @@ export default function Navbar() {
                           <div
                             className={`pl-3 border-l-2 border-slate-100 overflow-hidden transition-all duration-300 ease-in-out ${
                               isExpanded
-                                ? "max-h-[1000px] opacity-100 mt-1 pb-3"
+                                ? "max-h-250 opacity-100 mt-1 pb-3"
                                 : "max-h-0 opacity-0 pointer-events-none"
                             }`}
                           >
@@ -1135,7 +1096,7 @@ export default function Navbar() {
                                         </button>
 
                                         <div
-                                          className={`grid grid-cols-1 gap-1.5 pl-2 border-l border-slate-100 overflow-hidden transition-all duration-300 ${isSubExpanded ? "max-h-[350px] opacity-100 py-1" : "max-h-0 opacity-0 pointer-events-none"}`}
+                                          className={`grid grid-cols-1 gap-1.5 pl-2 border-l border-slate-100 overflow-hidden transition-all duration-300 ${isSubExpanded ? "max-h-87.5 opacity-100 py-1" : "max-h-0 opacity-0 pointer-events-none"}`}
                                         >
                                           {items.map((item) => (
                                             <Link
@@ -1188,7 +1149,7 @@ export default function Navbar() {
                                             />
                                           </button>
                                           <div
-                                            className={`grid grid-cols-1 gap-1.5 pl-2 border-l border-slate-100 overflow-hidden transition-all duration-300 ${isSubExpanded ? "max-h-[350px] opacity-100 py-1" : "max-h-0 opacity-0 pointer-events-none"}`}
+                                            className={`grid grid-cols-1 gap-1.5 pl-2 border-l border-slate-100 overflow-hidden transition-all duration-300 ${isSubExpanded ? "max-h-87.5 opacity-100 py-1" : "max-h-0 opacity-0 pointer-events-none"}`}
                                           >
                                             {child.children.map(
                                               (subChild: any) => (

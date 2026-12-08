@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useToast } from "../ui/Toast";
+import { WEB3FORMS_KEY, WEB3FORMS_SUBMIT_URL, isWeb3FormsConfigured } from "../../config/web3forms";
 import { MessageSquare, Mail, ShieldCheck, Zap, Award, CheckCircle, Phone } from "lucide-react";
 import type { ProductData } from "../../data/products";
 import solarRoof1 from '../../assets/downloaded-images/solar-roof-1.webp';
@@ -14,10 +15,15 @@ export const ProductBottomShowcase: React.FC<ProductBottomShowcaseProps> = ({ pr
 
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!isWeb3FormsConfigured) {
+      console.error("[Web3Forms] Cannot submit: missing VITE_WEB3FORMS_ACCESS_KEY.");
+      toast.error("Form submissions are currently unavailable.");
+      return;
+    }
     setIsSubmitting(true);
-    const formData = new FormData(event.target as HTMLFormElement);
-    formData.append("access_key", "a7519716-2587-431c-8bdb-7bcfce010f90");
-    const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body: formData });
+    const formData = new FormData(event.currentTarget);
+    formData.append("access_key", WEB3FORMS_KEY);
+    const response = await fetch(WEB3FORMS_SUBMIT_URL, { method: "POST", body: formData });
     const data = await response.json();
     setIsSubmitting(false);
     if (data.success) { toast.success("Request sent successfully! We'll be in touch shortly."); (event.target as HTMLFormElement).reset(); }
@@ -114,6 +120,7 @@ export const ProductBottomShowcase: React.FC<ProductBottomShowcaseProps> = ({ pr
               onSubmit={onSubmit}
               className="space-y-4"
             >
+              <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
               <div>
                 <input
                   type="text"
@@ -153,7 +160,7 @@ export const ProductBottomShowcase: React.FC<ProductBottomShowcaseProps> = ({ pr
 
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || !isWeb3FormsConfigured}
                 className="w-full bg-[#FCC200] hover:bg-[#e08600] text-white py-3.5 rounded-xl text-xs font-black tracking-wider uppercase transition-all duration-300 shadow-lg shadow-[#FCC200]/20 hover:scale-[1.01] disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? "Sending..." : "Send Request"}

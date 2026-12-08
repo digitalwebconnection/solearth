@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, ChevronRight, Clock } from 'lucide-react';
-import logo from "../assets/Frame 1 (3).webp";
+import logo from "../assets/logo-optimized.webp";
 import secLogo from "../assets/downloaded-images/sec-logo.svg";
 
 const QUICK_LINKS = [
@@ -33,6 +33,10 @@ export default function Footer() {
               <img
                 src={logo}
                 alt="SolEarth Energy"
+                width={143}
+                height={96}
+                loading="lazy"
+                decoding="async"
                 className="h-20 md:h-24 w-auto object-contain"
                 onError={(e) => { e.currentTarget.style.display = 'none' }}
               />
@@ -169,6 +173,10 @@ export default function Footer() {
             <img
               src={secLogo}
               alt="Smart Energy Council Logo"
+              width={180}
+              height={72}
+              loading="lazy"
+              decoding="async"
               className="h-18 w-auto object-contain opacity-85 hover:opacity-100 transition"
             />
           </div>

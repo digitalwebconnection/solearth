@@ -28,27 +28,31 @@ export default function WhatsAppChat({ isSiteReady = true }: { isSiteReady?: boo
   const [showNotification, setShowNotification] = useState(false)
   const chatEndRef = useRef<HTMLDivElement>(null)
 
-  // Auto-open chat after 4 seconds when the website is ready
+  // Auto-open chat after 4 seconds on desktop only; on mobile show badge without blocking the screen
   useEffect(() => {
     if (!isSiteReady) return
 
-    const openTimer = setTimeout(() => {
-      setIsOpen((prev) => {
-        if (!prev && !hasOpenedOnce) {
-          setHasOpenedOnce(true)
-          return true
-        }
-        return prev
-      })
-    }, 4000)
+    const isDesktop = window.matchMedia('(min-width: 640px)').matches
 
-    // Trigger notification badge slightly before opening
+    const openTimer = isDesktop
+      ? setTimeout(() => {
+          setIsOpen((prev) => {
+            if (!prev && !hasOpenedOnce) {
+              setHasOpenedOnce(true)
+              return true
+            }
+            return prev
+          })
+        }, 4000)
+      : undefined
+
+    // Trigger notification badge
     const badgeTimer = setTimeout(() => {
       setShowNotification((prev) => (!isOpen ? true : prev))
     }, 2000)
 
     return () => {
-      clearTimeout(openTimer)
+      if (openTimer) clearTimeout(openTimer)
       clearTimeout(badgeTimer)
     }
   }, [isSiteReady, hasOpenedOnce, isOpen])
@@ -151,19 +155,17 @@ export default function WhatsAppChat({ isSiteReady = true }: { isSiteReady?: boo
       {isOpen && (
         <div
           onClick={handleOpenToggle}
-          className="fixed inset-0 bg-black/40 backdrop-blur-xs z-9998 sm:hidden transition-opacity duration-300"
+          className="fixed inset-0 bg-black/40 backdrop-blur-xs z-[9998] sm:hidden transition-opacity duration-300"
         />
       )}
 
       {/* ── Chat Window Box ── */}
-      <div
-        className={`fixed z-9999 transition-all duration-300 ease-out transform bottom-4 left-4 right-4 mx-auto max-w-md h-[70vh] rounded-2xl border border-slate-200/50 shadow-2xl flex flex-col origin-bottom sm:bottom-24 sm:left-auto sm:right-6 sm:w-[360px] sm:h-[450px] sm:origin-bottom-right ${isOpen
-            ? 'translate-y-0 opacity-100 scale-100 pointer-events-auto'
-            : 'translate-y-full opacity-0 scale-95 pointer-events-none sm:translate-y-8 sm:opacity-0 sm:scale-75'
-          }`}
-      >
+      {isOpen && (
+        <div
+          className="fixed z-[9999] bottom-4 right-3 w-[290px] max-w-[calc(100vw-1.5rem)] h-[360px] max-h-[60dvh] rounded-2xl border border-slate-200/50 shadow-2xl flex flex-col sm:bottom-24 sm:right-6 sm:w-[360px] sm:h-[450px] sm:max-h-none"
+        >
         {/* Header */}
-        <div className="bg-linear-to-r rounded-t-2xl from-[#075e54] to-[#128c7e] p-4 text-white flex items-center justify-between shadow-md relative shrink-0">
+        <div className="bg-linear-to-r rounded-t-2xl from-[#075e54] to-[#128c7e] p-2.5 sm:p-4 text-white flex items-center justify-between shadow-md relative shrink-0">
 
           <div className="flex items-center gap-3">
             {/* Agent Status Circle */}
@@ -184,7 +186,7 @@ export default function WhatsAppChat({ isSiteReady = true }: { isSiteReady?: boo
           {/* Close button */}
           <button
             onClick={handleOpenToggle}
-            className="p-1.5 rounded-full hover:bg-white/10 text-emerald-100 transition-colors cursor-pointer"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-white/10 text-emerald-100 transition-colors cursor-pointer"
             aria-label="Close chat"
           >
             <X className="w-5 h-5" />
@@ -193,7 +195,7 @@ export default function WhatsAppChat({ isSiteReady = true }: { isSiteReady?: boo
 
         {/* Message Log Area */}
         <div
-          className="flex-1 p-4 overflow-y-auto space-y-3 bg-[#efeae2]"
+          className="flex-1 p-2.5 sm:p-4 overflow-y-auto space-y-2 sm:space-y-3 bg-[#efeae2]"
           style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%239C92AC' fill-opacity='0.04'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10zm10 8c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8zm40 40c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8z'/%3E%3C/g%3E%3C/svg%3E")`,
           }}
@@ -212,7 +214,7 @@ export default function WhatsAppChat({ isSiteReady = true }: { isSiteReady?: boo
               >
                 <p className="leading-relaxed whitespace-pre-line font-medium">{msg.text}</p>
                 <span
-                  className={`block text-[9px] text-right mt-1 font-semibold ${msg.sender === 'user' ? 'text-slate-500' : 'text-slate-400'
+                  className={`block text-[9px] text-right mt-1 font-semibold ${msg.sender === 'user' ? 'text-slate-600' : 'text-slate-600'
                     }`}
                 >
                   {msg.time}
@@ -257,24 +259,26 @@ export default function WhatsAppChat({ isSiteReady = true }: { isSiteReady?: boo
         </div>
 
         {/* Chat input footer */}
-        <div className="p-3 bg-[#f0f2f5] flex items-center rounded-b-2xl gap-2 border-t border-slate-200/50 pb-3">
+        <div className="p-2 sm:p-3 bg-[#f0f2f5] flex items-center rounded-b-2xl gap-2 border-t border-slate-200/50 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:pb-3">
           <input
             type="text"
+            aria-label="Message"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
             placeholder="Type a message..."
-            className="flex-1 bg-white text-base sm:text-sm text-slate-800 placeholder-slate-400 rounded-full px-4 py-2.5 focus:outline-none focus:ring-1 focus:ring-[#128c7e] border border-slate-200"
+            className="flex-1 min-w-0 bg-white text-sm text-slate-800 placeholder-slate-500 rounded-full px-3.5 py-2 sm:px-4 sm:py-2.5 focus:outline-none focus:ring-1 focus:ring-[#128c7e] border border-slate-200"
           />
           <button
             onClick={() => handleSendMessage()}
-            className="w-10 h-10 rounded-full bg-[#128c7e] hover:bg-[#075e54] text-white flex items-center justify-center shadow-md transition-all shrink-0 cursor-pointer hover:scale-105 active:scale-95"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#128c7e] hover:bg-[#075e54] text-white flex items-center justify-center shadow-md transition-all shrink-0 cursor-pointer hover:scale-105 active:scale-95"
             aria-label="Send message to WhatsApp"
           >
             <Send className="w-4.5 h-4.5" />
           </button>
         </div>
-      </div>
+        </div>
+      )}
 
       {/* ── Floating Launcher Trigger Button ── */}
       <div className={`fixed bottom-6 right-6 z-9999 font-sans transition-all duration-300 ${isOpen ? 'hidden sm:block' : 'block'}`}>

@@ -11,24 +11,24 @@ export default function AboutValues() {
     {
       id: '01',
       icon: Leaf,
-      title: 'Sustainability at Core',
-      desc: 'We are committed to reducing the global carbon footprint by empowering everyday Australians to harness the clean, limitless power of the sun.',
+      title: 'Single-Ecosystem Mastery',
+      desc: 'Focusing exclusively on FoxESS lets our team understand inverter compatibility, battery sizing, and electrical configurations inside out.',
       color: 'text-emerald-500 bg-emerald-55 border-emerald-100',
       bgImage: sustainabilityCore
     },
     {
       id: '02',
       icon: Zap,
-      title: 'Innovation & Performance',
-      desc: 'We continuously evaluate cutting-edge solar technologies, hybrid battery systems, and smart home solutions to deliver maximum efficiency.',
+      title: 'Honest Technical Advice',
+      desc: "You speak directly with a specialist who understands the FoxESS system you're purchasing—never passed between generic multi-brand salespeople.",
       color: 'text-amber-500 bg-amber-55 border-amber-100',
       bgImage: '/images/solar/solar-residential-house.webp'
     },
     {
       id: '03',
       icon: HeartHandshake,
-      title: 'Local Integrity',
-      desc: 'As a local Australian business, we do not believe in pushy sales tactics. We offer transparent pricing, honest energy projections, and genuine advice.',
+      title: 'Long-Term Reliability',
+      desc: 'From neat conduit runs to post-installation FoxCloud monitoring walkthroughs, we build every FoxESS system for years of dependable performance.',
       color: 'text-[#2AA9E4] bg-sky-55 border-sky-100',
       bgImage: scienceBehindSolar
     },
@@ -49,7 +49,7 @@ export default function AboutValues() {
             transition={{ duration: 0.5 }}
             className="inline-block text-[#2AA9E4] text-xs font-bold tracking-widest uppercase px-4 py-1.5 bg-[#2AA9E4]/10 border border-[#2AA9E4]/20 rounded-full mb-4"
           >
-            Our Values
+            Our Philosophy
           </motion.div>
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
@@ -58,7 +58,7 @@ export default function AboutValues() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-3xl md:text-5xl font-serif font-bold text-[#0a1f44] mb-4"
           >
-            Guided by Values, Driven by Excellence
+            Guided by Specialisation, Driven by Quality
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -67,7 +67,7 @@ export default function AboutValues() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-sm md:text-base leading-relaxed text-gray-900"
           >
-            Our core values guide every project, ensuring quality, transparency and exceptional solar solutions. 
+            Every FoxESS installation is guided by product focus, transparent advice, and workmanship we stand behind.
           </motion.p>
         </div>
 

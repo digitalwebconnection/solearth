@@ -1,14 +1,16 @@
 import { motion } from 'framer-motion'
 import { CheckCircle2, Zap } from 'lucide-react'
+import foxessCompleteImg from '../../assets/FoxESS/showcase-complete.webp'
+import foxessConsultImg from '../../assets/FoxESS/phase-01-assessment.webp'
 
 export default function AboutStory() {
   const benefits = [
-    'Custom System Designs',
-    'Tailored Energy Analysis',
+    '100% FoxESS Focus',
+    'Hands-on FoxESS Experience',
+    'Inverter & Battery Sizing',
+    'Neat Cable Management',
     'CEC Accredited Installers',
-    'Lifetime Support',
-    'Government Rebate Filing',
-    'Post-Install Monitoring',
+    'Support Beyond Installation',
   ]
 
   return (
@@ -27,8 +29,8 @@ export default function AboutStory() {
             >
               <div className="absolute inset-0 bg-[#2AA9E4]/10 rounded-3xl transform rotate-2 scale-102" />
               <img
-                src="/images/solar/solar-panel-rooftop.webp"
-                alt="Solar Panels Installation"
+                src={foxessCompleteImg}
+                alt="Completed FoxESS battery and hybrid inverter installation"
                 className="relative z-10 rounded-3xl shadow-xl w-full h-[250px] sm:h-[350px] lg:h-[400px] object-cover"
               />
             </motion.div>
@@ -53,8 +55,8 @@ export default function AboutStory() {
                 className="w-full h-full rounded-2xl border-4 border-white shadow-2xl overflow-hidden"
               >
                 <img
-                  src="/images/solar/solar-engineer-panel.webp"
-                  alt="Solar Technical Installation"
+                  src={foxessConsultImg}
+                  alt="FoxESS battery specialist consulting with an Australian homeowner"
                   className="w-full h-full object-cover"
                 />
               </motion.div>
@@ -73,8 +75,8 @@ export default function AboutStory() {
                 <Zap className="w-6 h-6 sm:w-8 sm:h-8 text-[#FCC200]" />
               </div>
               <div>
-                <h4 className="text-lg sm:text-2xl font-bold text-[#0a1f44] leading-tight">CEC Approved</h4>
-                <p className="text-[10px] sm:text-xs text-gray-500 font-semibold uppercase mt-0.5">Accredited Retailer</p>
+                <h4 className="text-lg sm:text-2xl font-bold text-[#0a1f44] leading-tight">100% FoxESS</h4>
+                <p className="text-[10px] sm:text-xs text-gray-500 font-semibold uppercase mt-0.5">Exclusive Speciality</p>
               </div>
             </motion.div>
           </div>
@@ -87,10 +89,11 @@ export default function AboutStory() {
             className="space-y-6 text-left"
           >
             <h2 className="text-2xl sm:text-3xl md:text-5xl font-serif font-bold text-[#0a1f44] leading-tight">
-              Bringing Clean, Affordable Energy to Every Australian Home 
+              Plenty of Companies Install FoxESS. We Specialise in It.
             </h2>
             <p className="text-sm md:text-base leading-relaxed text-gray-650">
-          SolEarth Energy provides custom solar and battery solutions, expert installation and ongoing support to help Australian homeowners reduce energy costs and transition to a cleaner, more sustainable future.   </p>
+              Many solar companies offer several battery brands, treating FoxESS as just one item in a broad catalogue. We chose a different path—concentrating our installation expertise exclusively on the FoxESS ecosystem so Sydney and NSW homeowners get deeper product knowledge, cleaner installations, and reliable post-install support.
+            </p>
 
             {/* List of benefits */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
